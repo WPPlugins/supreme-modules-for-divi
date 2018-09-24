@@ -1,0 +1,71 @@
+=== Supreme Modules for Divi ===
+Contributors: divisupreme
+Tags: Divi, Divi Module, Divi Custom Module, Divi Gradient Text, Divi Typing Effect, Divi 3D Image, Divi Image, Divi Text Divider
+Donate link: https://suprememodules.com/
+Requires at least: 4.5
+Tested up to: 4.9
+Requires PHP: 5.6
+Stable tag: 1.0.0
+License: GPLv2
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Divi Supreme Modules plugin enhances the experience and features found on Divi and extend with custom and creative modules to help you build amazing websites.
+
+== Description ==
+
+Divi Supreme Modules plugin enhances the experience and features found on Divi and extend with custom and creative modules to help you build amazing websites.
+
+Initial version contains 5 Divi custom modules and more to come soon.
+
+- Supreme Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
+- Supreme Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
+- Supreme Text Divider - This allow you to create an organized and beautiful to read headlines with many border styles to choose from with the text in-between the Dividers.
+- Supreme Image - This allow you to transform the image using 3D transformation. Rotate it like the way you always wanted without coding.
+- Supreme Typing - An Animated Typing Effect.
+
+Many more Divi Modules coming soon...
+
+= About Divi Supreme Modules =
+Divi is a great tool for building website, but without proper addons it might take more time and money. Divi's mission is to help users design websites in the easiest, fastest and most streamlined way.
+
+We support Divi's mission through the development of Divi custom modules that focus on beauty, subtle animations and visitor engagement. Whether you are a developer or a designer. Our goal is to give you the perfect tool that is build for Divi professionals.
+
+= Documentation and Support =
+- For more information about features, FAQs and documentation, check out our website at [Divi Supreme](https://suprememodules.com/).
+
+== Installation ==
+
+= Minimum Requirements =
+
+* WordPress 4.5 or greater
+* PHP version 5.6 or greater
+* MySQL version 5.0 or greater
+
+= We recommend your host supports: =
+
+* PHP version 7.0 or greater
+* MySQL version 5.6 or greater
+* WP Memory limit of 64 MB or greater (128 MB or higher is preferred)
+
+= Installation =
+
+1. Install using the WordPress built-in Plugin installer, or Extract the zip file and drop the contents in the `wp-content/plugins/` directory of your WordPress installation.
+2. Activate the plugin through the 'Plugins' menu in WordPress.
+3. Go to Pages > Add New
+4. Click on "Use The Divi Builder" and Click on "Use Visual Builder".
+5. Now type in Supreme on the search box and it will Divi Supreme Module will appear.
+
+== Frequently Asked Questions ==
+
+**Do I need Divi Theme for this to work?**
+
+You must have Divi theme, Extra Theme or the Divi Builder installed in order for this plugin to work.
+
+**Does it work with the Divi Visual Builder?**
+
+YES!
+
+== Changelog ==
+
+= 1.0.0 - 24.09.2018 =
+* Official Public Release
