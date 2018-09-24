@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,10 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES!
 
 == Changelog ==
+
+= 1.0.1 - 24.09.2018 =
+* Fixed: Transform & Rotation Options not showing up for Supreme Image Module on Backend Builder.
+* Fixed: Supreme Text Divider Gap
 
 = 1.0.0 - 24.09.2018 =
 * Official Public Release

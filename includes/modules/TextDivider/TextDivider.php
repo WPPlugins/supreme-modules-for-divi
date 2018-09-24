@@ -221,6 +221,16 @@ class DSM_Text_Divider extends ET_Builder_Module {
 			) );
 		}
 
+		if ( '10px' !== $text_gap ) {
+			ET_Builder_Element::set_style( $render_slug, array(
+				'selector'    => '%%order_class%% .dsm-text-divider-header',
+				'declaration' => sprintf(
+					'margin: 0 %1$s;',
+					esc_attr( $text_gap )
+				),
+			) );
+		}
+
 		if ( 'left' === $text_alignment ) {
 			ET_Builder_Element::set_style( $render_slug, array(
 				'selector'    => '%%order_class%% .dsm-text-divider-header',
