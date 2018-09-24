@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Initial version contains 5 Divi custom modules and more to come soon.
 
 Many more Divi Modules coming soon...
 
-See action here. [View Demo for Divi Supreme Modules](https://suprememodules.com/).
+View [Demo for Divi Supreme Modules](https://suprememodules.com/).
 
 = About Divi Supreme Modules =
 Divi is a great tool for building website, but without proper addons it might take more time and money. Divi's mission is to help users design websites in the easiest, fastest and most streamlined way.
@@ -68,6 +68,9 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES!
 
 == Changelog ==
+
+= 1.0.3 - 25.09.2018 =
+* Fixed: Double duplicate wrapper output on Supreme Typing frontend.
 
 = 1.0.2 - 25.09.2018 =
 * Fixed: Double duplicate wrapper output on Supreme Image Module frontend.
