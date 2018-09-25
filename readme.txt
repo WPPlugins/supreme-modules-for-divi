@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,8 +69,12 @@ YES!
 
 == Changelog ==
 
+= 1.0.4 - 25.09.2018 =
+* Fixed: Double duplicate wrapper output on Supreme Gradient Text Module frontend.
+* Fixed: Double duplicate wrapper output on Supreme Text Divider Module frontend.
+
 = 1.0.3 - 25.09.2018 =
-* Fixed: Double duplicate wrapper output on Supreme Typing frontend.
+* Fixed: Double duplicate wrapper output on Supreme Typing Module frontend.
 
 = 1.0.2 - 25.09.2018 =
 * Fixed: Double duplicate wrapper output on Supreme Image Module frontend.

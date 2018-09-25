@@ -141,7 +141,8 @@ class DSM_GradientText extends ET_Builder_Module {
 			$gradient_text
 		);
 
-		return $this->_render_module_wrapper( $output, $render_slug );
+		return $output;
+		//return $this->_render_module_wrapper( $output, $render_slug );
 	}
 }
 
