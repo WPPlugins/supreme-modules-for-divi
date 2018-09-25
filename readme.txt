@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,13 +15,14 @@ Divi Supreme Modules plugin enhances the experience and features found on Divi a
 
 Divi Supreme Modules plugin enhances the experience and features found on Divi and extend with custom and creative modules to help you build amazing websites.
 
-Initial version contains 5 Divi custom modules and more to come soon.
+Divi Supreme contains 6 Divi custom modules and more to come soon.
 
 - Supreme Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
 - Supreme Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
 - Supreme Text Divider - This allow you to create an organized and beautiful to read headlines with many border styles to choose from with the text in-between the Dividers.
 - Supreme Image - This allow you to transform the image using 3D transformation. Rotate it like the way you always wanted without coding.
 - Supreme Typing - An Animated Typing Effect.
+- Supreme Button - Allow you to have two buttons with a separator text in between. 10 types of hover animation to choose from.
 
 Many more Divi Modules coming soon...
 
@@ -68,6 +69,10 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES!
 
 == Changelog ==
+
+= 1.0.5 - 25.09.2018 =
+* Changed: Flipbox PHP variable.
+* Added: Supreme Button.
 
 = 1.0.4 - 25.09.2018 =
 * Fixed: Double duplicate wrapper output on Supreme Gradient Text Module frontend.

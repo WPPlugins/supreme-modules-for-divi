@@ -124,13 +124,13 @@ class DSM_FlipBox_Perk extends ET_Builder_Module {
 		if ( '' !== $flipbox_height_tablet || '' !== $flipbox_height_phone || '' !== $flipbox_height ) {
 			$flipbox_height_responsive_active = et_pb_get_responsive_status( $flipbox_height_last_edited );
 
-			$content_max_width_values = array(
+			$flipbox_height_values = array(
 				'desktop' => $flipbox_height,
 				'tablet'  => $flipbox_height_responsive_active ? $flipbox_height_tablet : '',
 				'phone'   => $flipbox_height_responsive_active ? $flipbox_height_phone : '',
 			);
 
-			et_pb_generate_responsive_css( $content_max_width_values, '%%order_class%% .dsm-flipbox', 'height', $render_slug );
+			et_pb_generate_responsive_css( $flipbox_height_values, '%%order_class%% .dsm-flipbox', 'height', $render_slug );
 		}
 
 		if ( '0.6s' !== $flipbox_speed ) {

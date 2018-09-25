@@ -2,7 +2,8 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider,
 .et-db #et-boc .et-fb-modules-list li.dsm_typing_effect,
-.et-db #et-boc .et-fb-modules-list li.dsm_gradient_text {
+.et-db #et-boc .et-fb-modules-list li.dsm_gradient_text,
+.et-db #et-boc .et-fb-modules-list li.dsm_button {
     background: #6b09eb;
     color: #fff;
 }
@@ -12,16 +13,19 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_typing_effect:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_gradient_text:hover,
+.et-db #et-boc .et-fb-modules-list li.dsm_button:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_typing_effect:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_gradient_text:active,
+.et-db #et-boc .et-fb-modules-list li.dsm_button:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_typing_effect:focus,
-.et-db #et-boc .et-fb-modules-list li.dsm_gradient_text:focus  {
+.et-db #et-boc .et-fb-modules-list li.dsm_gradient_text:focus,
+.et-db #et-boc .et-fb-modules-list li.dsm_button:focus  {
     background: rgba(107,9,235,0.78);
     color: #fff;
 }
