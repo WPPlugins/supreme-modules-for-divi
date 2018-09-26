@@ -14,7 +14,7 @@ class DSM_TypingEffect extends ET_Builder_Module {
 
 	public function init() {
 		$this->name = esc_html__( 'Supreme Typing', 'dsm-supreme-modules-for-divi' );
-		//$this->icon             = 'j';
+		$this->icon             = 'j';
 		// Toggle settings
 		$this->settings_modal_toggles  = array(
 			'general'  => array(

@@ -1,11 +1,11 @@
 === Supreme Modules for Divi ===
 Contributors: divisupreme
-Tags: Divi, Divi Module, Divi Custom Module, Divi Gradient Text, Divi Typing Effect, Divi 3D Image, Divi Image, Divi Text Divider
+Tags: Divi, Divi Module, Divi Custom Module, Divi Gradient Text, Divi Typing Effect, Divi 3D Image, Divi Image, Divi Text Divider, divi theme, divi builder, facebook feed
 Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Divi Supreme Modules plugin enhances the experience and features found on Divi a
 
 Divi Supreme Modules plugin enhances the experience and features found on Divi and extend with custom and creative modules to help you build amazing websites.
 
-Divi Supreme contains 6 Divi custom modules and more to come soon.
+Divi Supreme contains 7 Divi custom modules and more to come soon.
 
 - Supreme Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
 - Supreme Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
@@ -23,6 +23,7 @@ Divi Supreme contains 6 Divi custom modules and more to come soon.
 - Supreme Image - This allow you to transform the image using 3D transformation. Rotate it like the way you always wanted without coding.
 - Supreme Typing - An Animated Typing Effect.
 - Supreme Button - Allow you to have two buttons with a separator text in between. 10 types of hover animation to choose from.
+- Supreme Facebook Feed - Easily create Facebook Page Feed without having to embed them again.
 
 Many more Divi Modules coming soon...
 
@@ -70,9 +71,14 @@ YES!
 
 == Changelog ==
 
-= 1.0.5 - 25.09.2018 =
+= 1.0.6 - 26.09.2018 =
+* Removed: JS file.
+* Fixed: Supreme Button Module URL links not showing up in Backend Builder.
+* Added: Supreme Facebook Feed Module.
+
+= 1.0.5 - 26.09.2018 =
 * Changed: Flipbox PHP variable.
-* Added: Supreme Button.
+* Added: Supreme Button Module.
 
 = 1.0.4 - 25.09.2018 =
 * Fixed: Double duplicate wrapper output on Supreme Gradient Text Module frontend.

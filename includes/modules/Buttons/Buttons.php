@@ -27,7 +27,7 @@ class DSM_Button extends ET_Builder_Module {
 			'general'  => array(
 				'toggles' => array(
 					'main_content' => esc_html__( 'Text', 'dsm-supreme-modules-for-divi' ),
-					'link'         => esc_html__( 'Links', 'dsm-supreme-modules-for-divi' ),
+					'links'         => esc_html__( 'Links', 'dsm-supreme-modules-for-divi' ),
 					'separator'         => esc_html__( 'Separator', 'dsm-supreme-modules-for-divi' ),
 				),
 			),
