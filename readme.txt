@@ -1,11 +1,11 @@
 === Divi Supreme Modules ===
 Contributors: divisupreme
-Tags: Divi, Divi Module, Divi Custom Module, Divi Gradient Text, Divi Typing Effect, Divi 3D Image, Divi Image, Divi Text Divider, divi theme, divi builder, facebook feed
+Tags: Divi, Divi Module, Divi Custom Module, divi theme, divi builder, Divi Gradient Text, Divi Typing Effect, Divi 3D Image, Divi Image, Divi Text Divider, facebook feed, facebook comments
 Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Divi Supreme Modules plugin enhances the experience and features found on Divi a
 
 Divi Supreme Modules plugin enhances the experience and features found on Divi and extend with custom creative modules to help you build amazing websites.
 
-Divi Supreme contains 7 Divi custom modules and more to come soon.
+Divi Supreme contains 8 Divi custom modules and more to come soon.
 
 - Supreme Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
 - Supreme Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
@@ -24,6 +24,7 @@ Divi Supreme contains 7 Divi custom modules and more to come soon.
 - Supreme Typing - An Animated Typing Effect.
 - Supreme Button - Allow you to have two buttons with a separator text in between. 10 types of hover animation to choose from.
 - Supreme Facebook Feed - Create Facebook Page Feed easily without having to embed them again.
+- Supreme Facebook Comments - Create Facebook Page Comments easily without having to embed them again.
 
 Many more Divi Modules coming soon...
 
@@ -70,6 +71,10 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES!
 
 == Changelog ==
+
+= 1.0.8 - 27.09.2018 =
+* Added: Supreme Facebook Comments Module.
+* Enhanced: WordPress enqueued method for user using any JS minify plugin.
 
 = 1.0.7 - 26.09.2018 =
 * Added: Visual Builder Icon for Supreme Facebook and Supreme Typing Module.

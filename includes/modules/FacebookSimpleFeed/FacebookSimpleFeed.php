@@ -146,13 +146,9 @@ class DSM_FacebookSimpleFeed extends ET_Builder_Module {
 			"et_pb_text_align_{$fb_alignment}",
 		));
 
-		wp_add_inline_script( 'supreme-modules-for-divi-frontend-bundle', '(function(d, s, id) {
-		  var js, fjs = d.getElementsByTagName(s)[0];
-		  if (d.getElementById(id)) return;
-		  js = d.createElement(s); js.id = id;
-		  js.src = "https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1&appId='.$fb_app_id.'&autoLogAppEvents=1";
-		  fjs.parentNode.insertBefore(js, fjs);
-		}(document, "script", "facebook-jssdk"));');
+		$dsmFBCommentData = array( 'appID' => $fb_app_id  );
+		wp_enqueue_script('dsm-facebook');
+		wp_localize_script( 'dsm-facebook', 'dsm_facebook_data_var', $dsmFBCommentData );
 
 		// Render module content
 		$output = sprintf(
