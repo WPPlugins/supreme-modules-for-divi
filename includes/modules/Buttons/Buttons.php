@@ -197,7 +197,7 @@ class DSM_Button extends ET_Builder_Module {
 				'responsive'      => true,
 			),
 			'button_one_hover_animation' => array(
-				'label'            => sprintf( esc_html__( 'Button %1$s Animation', 'dsm-supreme-modules-for-divi' ), '#1' ),
+				'label'            => sprintf( esc_html__( 'Button Hover %1$s Animation', 'dsm-supreme-modules-for-divi' ), '#1' ),
 				'type'             => 'select',
 				'option_category'  => 'configuration',
 				'options'          => array(
@@ -218,7 +218,7 @@ class DSM_Button extends ET_Builder_Module {
 				'default_on_front' => 'dsm-none',
 			),
 			'button_two_hover_animation' => array(
-				'label'            => sprintf( esc_html__( 'Button %1$s Animation', 'dsm-supreme-modules-for-divi' ), '#2' ),
+				'label'            => sprintf( esc_html__( 'Button Hover %1$s Animation', 'dsm-supreme-modules-for-divi' ), '#2' ),
 				'type'             => 'select',
 				'option_category'  => 'configuration',
 				'options'          => array(

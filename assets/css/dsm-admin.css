@@ -5,7 +5,8 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_gradient_text,
 .et-db #et-boc .et-fb-modules-list li.dsm_button,
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_feed,
-.et-db #et-boc .et-fb-modules-list li.dsm_facebook_comments {
+.et-db #et-boc .et-fb-modules-list li.dsm_facebook_comments,
+.et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7 {
     background: #6b09eb;
     color: #fff;
     font-size:10px;
@@ -23,6 +24,7 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_button:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_feed:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_comments:hover,
+.et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:active,
@@ -31,6 +33,7 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_button:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_feed:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_comments:active,
+.et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:focus,
@@ -38,7 +41,8 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_gradient_text:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_button:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_feed:focus,
-.et-db #et-boc .et-fb-modules-list li.dsm_facebook_comments:focus {
+.et-db #et-boc .et-fb-modules-list li.dsm_facebook_comments:focus,
+.et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7:focus {
     background: rgba(107,9,235,0.78);
     color: #fff;
 }
