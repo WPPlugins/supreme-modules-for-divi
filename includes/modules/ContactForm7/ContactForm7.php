@@ -59,7 +59,7 @@ class DSM_ContactForm7 extends ET_Builder_Module {
 				'input_textarea_select' => array(
 					'label'    => esc_html__( 'Input, Textarea & Select', 'dsm-supreme-modules-for-divi' ),
 					'css'      => array(
-						'main' => '%%order_class%% .wpcf7-form-control.wpcf7-text, %%order_class%% .wpcf7-form-control.wpcf7-textarea, %%order_class%% .wpcf7-form-control.wpcf7-select',
+						'main' => '%%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-text, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-tel, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-url, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-quiz, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-number, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-textarea, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-select, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-date',
 					),
 					'font_size' => array(
 						'default'      => '14px',
@@ -194,8 +194,8 @@ class DSM_ContactForm7 extends ET_Builder_Module {
 				'image'   => array(
 					'css'             => array(
 						'main' => array(
-							'border_radii' => "%%order_class%% .wpcf7-form-control.wpcf7-text, %%order_class%% .wpcf7-form-control.wpcf7-textarea, %%order_class%% .wpcf7-form-control.wpcf7-select",
-							'border_styles' => "%%order_class%% .wpcf7-form-control.wpcf7-text, %%order_class%% .wpcf7-form-control.wpcf7-textarea, %%order_class%% .wpcf7-form-control.wpcf7-select",
+							'border_radii' => "%%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-text, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-tel, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-url, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-quiz, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-number, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-textarea, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-select, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-date",
+							'border_styles' => "%%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-text, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-tel, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-url, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-quiz, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-number, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-textarea, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-select, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-date",
 						)
 					),
 					'label_prefix'    => esc_html__( 'Field', 'dsm-supreme-modules-for-divi' ),
@@ -249,7 +249,7 @@ class DSM_ContactForm7 extends ET_Builder_Module {
 					'toggle_slug'         => 'cf7_field',
 					'depends_show_if'     => 'off',
 					'css'                 => array(
-						'main' => '%%order_class%% .wpcf7-form-control.wpcf7-text, %%order_class%% .wpcf7-form-control.wpcf7-textarea, %%order_class%% .wpcf7-form-control.wpcf7-select',
+						'main' => '%%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-text, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-quiz, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-number, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-textarea, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-select, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-date',
 					),
 					'default_on_fronts'  => array(
 						'color'    => '',
@@ -291,12 +291,12 @@ class DSM_ContactForm7 extends ET_Builder_Module {
 				'options'         => dsm_get_contact_form_7(),
 			),
 			'show_validation' => array(
-				'label'           => esc_html__( 'Show Error & Validation Messages', 'et_builder' ),
+				'label'           => esc_html__( 'Show Error & Validation Messages', 'dsm-supreme-modules-for-divi' ),
 				'type'            => 'yes_no_button',
 				'option_category' => 'basic_option',
 				'options'         => array(
-					'off' => esc_html__( 'No', 'et_builder' ),
-					'on'  => esc_html__( 'Yes', 'et_builder' ),
+					'off' => esc_html__( 'No', 'dsm-supreme-modules-for-divi' ),
+					'on'  => esc_html__( 'Yes', 'dsm-supreme-modules-for-divi' ),
 				),
 				'default' => 'off',
 				'description'      => esc_html__( 'This will show the error and validation messages on the Visual Builder for styling purposes.', 'dsm-supreme-modules-for-divi' ),
@@ -399,7 +399,7 @@ class DSM_ContactForm7 extends ET_Builder_Module {
 
 		if ( '' !== $input_background_color ) {
 			ET_Builder_Element::set_style( $render_slug, array(
-				'selector'    => '%%order_class%% .wpcf7-form-control.wpcf7-text, %%order_class%% .wpcf7-form-control.wpcf7-textarea, %%order_class%% .wpcf7-form-control.wpcf7-select',
+				'selector'    => '%%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-text, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-tel, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-url, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-quiz, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-number, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-textarea, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-select, %%order_class%%.dsm_contact_form_7 .wpcf7-form-control.wpcf7-date',
 				'declaration' => sprintf(
 					'background-color: %1$s;',
 					esc_html( $input_background_color )
