@@ -113,7 +113,7 @@ class DSM_FacebookSimpleFeed extends ET_Builder_Module {
 				'tab_slug'          => 'advanced',
 				'toggle_slug'       => 'width',
 				'default_unit'      => 'px',
-				'default'           => '400px',
+				'default'           => '500px',
 				'range_settings'  => array(
 					'min'  => '300',
 					'max'  => '600',
@@ -154,14 +154,15 @@ class DSM_FacebookSimpleFeed extends ET_Builder_Module {
 		$output = sprintf(
 			'<div class="dsm-facebook-feed">
 				<div id="fb-root"></div>
-				<div class="fb-page" data-href="%2$s" data-tabs="timeline" data-small-header="%5$s" data-adapt-container-width="true" data-hide-cover="%3$s" data-show-facepile="%4$s">
+				<div class="fb-page" data-href="%2$s" data-tabs="timeline" data-height="%6$s" data-small-header="%5$s" data-adapt-container-width="true" data-hide-cover="%3$s" data-show-facepile="%4$s">
 				</div>
 			</div>',
 			esc_attr( $fb_app_id ),
 			esc_url( $fb_page_url ),
 			esc_attr( $fb_hide_cover ),
 			esc_attr( $fb_show_facepile ),
-			esc_attr( $fb_small_header )
+			esc_attr( $fb_small_header ),
+			esc_attr( $fb_height )
 		);
 
 		return $output;

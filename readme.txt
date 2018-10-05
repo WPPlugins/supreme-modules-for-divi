@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.1
+Stable tag: 1.1.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Divi Supreme Modules plugin enhances the experience and features found on Divi a
 
 Divi Supreme Modules plugin enhances the experience and features found on Divi and extend with custom creative modules to help you build amazing websites.
 
-Divi Supreme contains 10 Divi custom modules and more to come soon.
+Divi Supreme contains 11 Divi custom modules and more to come soon.
 
 - Supreme Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
 - Supreme Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
@@ -25,6 +25,7 @@ Divi Supreme contains 10 Divi custom modules and more to come soon.
 - Supreme Button - Allow you to have two buttons with a separator text in between. 10 types of hover animation to choose from.
 - Supreme Facebook Feed - Create Facebook Page Feed easily without having to embed them again.
 - Supreme Facebook Comments - Create Facebook Page Comments easily without having to embed them again.
+- Supreme Embed Twitter Timeline - Create Twitter Timeline Feed easily without any coding.
 - Supreme Contact Form 7 - Big fan of Contact Form 7 plugin? Now with Supreme Contact Form 7, you can select your contact Form from the dropdown list without having to go back and forth switching between Visual Builder and Contact Form 7 setting page copying the shortcode and adding to the Divi Code Module. Style your Input Fields, Button, Labels, Validation, Error Messages and more!
 - Supreme Embed Google Map - Embed Google Map right into your Divi's site easily without having to worry about anything else.
 
@@ -73,6 +74,10 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES!
 
 == Changelog ==
+
+= 1.1.1 - 05.10.2018 =
+* Added: Supreme Embed Twitter Timeline Module.
+* Fixed: Supreme Facebook Feed height not rendering on frontend.
 
 = 1.1 - 04.10.2018 =
 * Added: Supreme Embed Google Map Module.
