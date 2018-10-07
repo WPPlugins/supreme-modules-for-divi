@@ -1,4 +1,150 @@
 <?php
+
+require_once plugin_dir_path( __FILE__ ) . 'class.settings-api.php';
+require_once plugin_dir_path( __FILE__ ) . 'class.page-settings.php';
+
+function dsm_setting_get_option( $option, $section, $default = '' ) {
+
+    $options = get_option( $section );
+
+    if ( isset( $options[$option] ) ) {
+        return $options[$option];
+    }
+
+    return $default;
+}
+
+if ( dsm_setting_get_option( 'dsm_use_scheduled_content', 'dsm_general' ) == 'on' ) {
+    add_filter('et_pb_all_fields_unprocessed_et_pb_section', 'dsm_add_section_setting');
+    function dsm_add_section_setting($fields_unprocessed) {
+        $fields = [];
+        $fields['dsm_section_schedule_visibility'] = array(
+            'label'            => esc_html__( 'Use Scheduled Content Visibility', 'dsm-supreme-modules-for-divi' ),
+            'type'            => 'yes_no_button',
+            'option_category' => 'configuration',
+            'options'         => array(
+                'off' => esc_html__( 'No', 'dsm-supreme-modules-for-divi' ),
+                'on'  => esc_html__( 'Yes', 'dsm-supreme-modules-for-divi' ),
+            ),
+            'default_on_front' => 'off',
+            'tab_slug'        => 'custom_css',
+            'toggle_slug'     => 'visibility',
+            'description'      => esc_html__( 'Here you can choose whether your Section will show or hide depending on the given date/time.', 'dsm-supreme-modules-for-divi' ),
+        );
+        $fields['dsm_section_schedule_show_hide'] = array(
+            'label'            => esc_html__( 'Show or Hide Section', 'dsm-supreme-modules-for-divi' ),
+            'type'            => 'select',
+            'option_category' => 'configuration',
+            'options'         => array(
+                'start' => esc_html__( 'Show', 'dsm-supreme-modules-for-divi' ),
+                'end'  => esc_html__( 'Hide', 'dsm-supreme-modules-for-divi' ),
+            ),
+            'default_on_front' => 'start',
+            'tab_slug'        => 'custom_css',
+            'toggle_slug'     => 'visibility',
+            'show_if' => array(
+                'dsm_section_schedule_visibility' => 'on',
+            ),
+        );
+        $fields['dsm_section_schedule_after_datetime'] = array(
+            'default'         => '',
+            'label'           => esc_html__( 'Schedule a Date/Time', 'dsm-supreme-modules-for-divi' ),
+            'type'            => 'date_picker',
+            'tab_slug'        => 'custom_css',
+            'toggle_slug'     => 'visibility',
+            'show_if' => array(
+                'dsm_section_schedule_visibility' => 'on',
+            ),
+        );
+        return array_merge($fields_unprocessed, $fields);
+    }
+
+    add_filter( 'et_module_shortcode_output', 'output_section', 10, 3 );
+    function output_section( $output, $render_slug, $module ) {
+        if ('et_pb_section' !== $render_slug) {
+            return $output;
+        } else if ('on' !== $module->props['dsm_section_schedule_visibility']) {
+            return $output;
+        } else {
+            $dsm_section_schedule_visibility = $module->props['dsm_section_schedule_visibility'];
+            $dsm_section_schedule_show_hide = $module->props['dsm_section_schedule_show_hide'];
+            $dsm_section_schedule_after_datetime = $module->props['dsm_section_schedule_after_datetime'];
+
+            $dsm_section_class_output = '';
+            if ($dsm_section_schedule_visibility == 'on') {
+                $dsm_section_class_output .= ' dsm_schedule_visibility';
+            }
+            $output = str_replace('class="et_pb_section ', 'data-dsm-' . esc_html($dsm_section_schedule_show_hide) . '="' . esc_html($dsm_section_schedule_after_datetime) . '" class="et_pb_section'. $dsm_section_class_output .' ', $output);
+            return $output;
+        }
+    }
+
+    add_filter('et_pb_all_fields_unprocessed_et_pb_row', 'dsm_add_row_setting');
+    function dsm_add_row_setting($fields_unprocessed) {
+        $fields = [];
+        $fields['dsm_row_schedule_visibility'] = array(
+            'label'            => esc_html__( 'Use Scheduled Content Visibility', 'dsm-supreme-modules-for-divi' ),
+            'type'            => 'yes_no_button',
+            'option_category' => 'configuration',
+            'options'         => array(
+                'off' => esc_html__( 'No', 'dsm-supreme-modules-for-divi' ),
+                'on'  => esc_html__( 'Yes', 'dsm-supreme-modules-for-divi' ),
+            ),
+            'default_on_front' => 'off',
+            'tab_slug'        => 'custom_css',
+            'toggle_slug'     => 'visibility',
+            'description'      => esc_html__( 'Here you can choose whether your Row will show/hide depending on the given date/time.', 'dsm-supreme-modules-for-divi' ),
+        );
+        $fields['dsm_row_schedule_show_hide'] = array(
+            'label'            => esc_html__( 'Show or Hide Row', 'dsm-supreme-modules-for-divi' ),
+            'type'            => 'select',
+            'option_category' => 'configuration',
+            'options'         => array(
+                'start' => esc_html__( 'Show', 'dsm-supreme-modules-for-divi' ),
+                'end'  => esc_html__( 'Hide', 'dsm-supreme-modules-for-divi' ),
+            ),
+            'default_on_front' => 'start',
+            'tab_slug'        => 'custom_css',
+            'toggle_slug'     => 'visibility',
+            'show_if' => array(
+                'dsm_row_schedule_visibility' => 'on',
+            ),
+        );
+        $fields['dsm_row_schedule_after_datetime'] = array(
+            'default'         => '',
+            'label'           => esc_html__( 'Schedule a Date/Time', 'dsm-supreme-modules-for-divi' ),
+            'type'            => 'date_picker',
+            'tab_slug'        => 'custom_css',
+            'toggle_slug'     => 'visibility',
+            'show_if' => array(
+                'dsm_row_schedule_visibility' => 'on',
+            ),
+        );
+        return array_merge($fields_unprocessed, $fields);
+    }
+
+    add_filter( 'et_module_shortcode_output', 'output_row', 10, 3 );
+    function output_row( $output, $render_slug, $module ) {
+        if ('et_pb_row' !== $render_slug) {
+            return $output;
+        } else if ('on' !== $module->props['dsm_row_schedule_visibility']) {
+            return $output;
+        } else {
+            $dsm_row_schedule_visibility = $module->props['dsm_row_schedule_visibility'];
+            $dsm_row_schedule_show_hide = $module->props['dsm_row_schedule_show_hide'];
+            $dsm_row_schedule_after_datetime = $module->props['dsm_row_schedule_after_datetime'];
+
+            $dsm_row_class_output = '';
+            if ($dsm_row_schedule_visibility == 'on') {
+                $dsm_row_class_output .= ' dsm_schedule_visibility';
+            }
+            $output = str_replace('class="et_pb_row ', 'data-dsm-' . esc_html($dsm_row_schedule_show_hide) . '="' . esc_html($dsm_row_schedule_after_datetime) . '" class="et_pb_row'. $dsm_row_class_output .' ', $output);
+            return $output;
+        }
+    }
+
+}
+
 // Load custom CF7
 if( ! function_exists( 'dsm_et_builder_load_actions' )) {
     function dsm_et_builder_load_actions( $actions ) {
@@ -169,4 +315,21 @@ function dsm_wpcf7_select_form_tag_handler( $tag ) {
 
     return $html;
 }
+
+function dsm_admin_footer_text( $footer_text ) {
+    $current_screen = get_current_screen();
+    $is_divi_supreme_screen = ( $current_screen && false !== strpos( $current_screen->id, 'toplevel_page_divi_supreme_settings' ) );
+
+    if ( $is_divi_supreme_screen ) {
+        $footer_text = sprintf(
+      __( 'If you like %1$s please leave us a %2$s rating. A huge thanks in advance!', 'dsm-supreme-modules-for-divi' ),
+      sprintf( '<strong>%s</strong>', esc_html__( 'Divi Supreme', 'dsm-supreme-modules-for-divi' ) ),
+      '<a href="https://wordpress.org/support/plugin/supreme-modules-for-divi/reviews/?rate=5#new-post" target="_blank" class="dsm-rating-link" data-rated="' . esc_attr__( 'Thanks :)', 'dsm-supreme-modules-for-divi' ) . '">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
+        );
+    }
+
+    return $footer_text;
+}
+
+add_filter('admin_footer_text', 'dsm_admin_footer_text');
 //End

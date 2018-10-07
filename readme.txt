@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,10 @@ Divi Supreme contains 11 Divi custom modules and more to come soon.
 - Supreme Contact Form 7 - Big fan of Contact Form 7 plugin? Now with Supreme Contact Form 7, you can select your contact Form from the dropdown list without having to go back and forth switching between Visual Builder and Contact Form 7 setting page copying the shortcode and adding to the Divi Code Module. Style your Input Fields, Button, Labels, Validation, Error Messages and more!
 - Supreme Embed Google Map - Embed Google Map right into your Divi's site easily without having to worry about anything else.
 
-Many more Divi Modules coming soon...
+Divi Supreme Extentions
+- Scheduled Content Visibility - This will extend the Visibility option in the the Section/Row's custom setting to allow you to show or hide the section or row with a specify date/time.  
+
+Many more Divi Modules and Extensions coming soon...
 
 View [Demo for Divi Supreme Modules](https://suprememodules.com/).
 
@@ -71,9 +74,14 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 
 **Does it work with the Divi Visual Builder?**
 
-YES!
+YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+
+= 1.1.2 - 07.10.2018 =
+* Added: Scheduled Content Visibility for Section and Row.
+* Added: Divi Supreme Option Page to the admin menu for enabling/disabling features.
+* Enhanced: Typing Effect will execute only when visitor scroll into view.
 
 = 1.1.1 - 05.10.2018 =
 * Added: Supreme Embed Twitter Timeline Module.

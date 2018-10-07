@@ -11,12 +11,13 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline {
     background: #6b09eb;
     color: #fff;
-    font-size:10px;
+    font-size: 10px;
 }
+
 .et-db #et-boc .et-fb-modules-list li.dsm_typing_effect:before,
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_feed:before,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:before {
-	font-family: ETmodules!important;
+    font-family: ETmodules !important;
 }
 
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:hover,
@@ -52,6 +53,6 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_google_map:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:focus {
-    background: rgba(107,9,235,0.78);
+    background: rgba(107, 9, 235, 0.78);
     color: #fff;
 }
