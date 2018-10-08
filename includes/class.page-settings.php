@@ -28,9 +28,10 @@ class DSM_Settings {
 
     function admin_menu() {
         add_menu_page( __( 'Divi Supreme', 'dsm-supreme-modules-for-divi' ), __( 'Divi Supreme', 'dsm-supreme-modules-for-divi' ), 'manage_options', 'divi_supreme_settings', array($this, 'plugin_page'), plugins_url( 'supreme-modules-for-divi/assets/img/icon-128x128.png' ), 99 );
+        /*
         if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) {
             add_submenu_page( 'divi_supreme_settings', __( 'Header & Footer', 'dsm-supreme-modules-for-divi' ), __( 'Header & Footer', 'dsm-supreme-modules-for-divi' ), 'manage_options', 'edit.php?post_type=dsm_header_footer' );
-        }
+        }*/
     }
 
     function get_settings_sections() {
@@ -71,6 +72,7 @@ class DSM_Settings {
                     'type'  => 'checkbox',
                     'default' => 'off'
                 ),
+                /*
                 array(
                     'name'  => 'dsm_use_header_footer',
                     'class' => 'dsm-settings-checkbox',
@@ -78,7 +80,7 @@ class DSM_Settings {
                     'desc'  => __( '<span class="slider round"></span>', 'dsm-supreme-modules-for-divi' ),
                     'type'  => 'checkbox',
                     'default' => 'off'
-                ),
+                ),*/
             ),
             /*
             'dsm_advanced' => array(

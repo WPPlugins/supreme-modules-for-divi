@@ -339,6 +339,7 @@ function dsm_admin_footer_text( $footer_text ) {
 
 add_filter('admin_footer_text', 'dsm_admin_footer_text');
 
+/*
 if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) {
     // Register Custom Post Type
     if ( ! function_exists( 'dsm_register_posttypes' ) ) :
@@ -589,4 +590,5 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
     }
     add_action('admin_notices', 'dsm_header_footer_admin_notice');
 }
+*/
 //End
