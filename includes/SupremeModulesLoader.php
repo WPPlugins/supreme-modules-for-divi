@@ -1,7 +1,13 @@
 <?php
-
 require_once plugin_dir_path( __FILE__ ) . 'class.settings-api.php';
 require_once plugin_dir_path( __FILE__ ) . 'class.page-settings.php';
+
+/*Temporary fix*/
+if ( ! function_exists( 'et_core_is_fb_enabled' ) ):
+function et_core_is_fb_enabled() {
+    return function_exists( 'et_fb_is_enabled' ) && et_fb_is_enabled();
+}
+endif;
 
 function dsm_setting_get_option( $option, $section, $default = '' ) {
 
@@ -332,4 +338,255 @@ function dsm_admin_footer_text( $footer_text ) {
 }
 
 add_filter('admin_footer_text', 'dsm_admin_footer_text');
+
+if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) {
+    // Register Custom Post Type
+    if ( ! function_exists( 'dsm_register_posttypes' ) ) :
+    function dsm_register_posttypes() {
+        $labels = array(
+            'name'               => esc_html__( 'Header and Footer Templates', 'dsm-supreme-modules-for-divi' ),
+            'singular_name'      => esc_html__( 'Header and Footer Template', 'dsm-supreme-modules-for-divi' ),
+            'add_new'            => esc_html__( 'Add New', 'dsm-supreme-modules-for-divi' ),
+            'add_new_item'       => esc_html__( 'Add New Template', 'dsm-supreme-modules-for-divi' ),
+            'edit_item'          => esc_html__( 'Edit Template', 'dsm-supreme-modules-for-divi' ),
+            'new_item'           => esc_html__( 'New Template', 'dsm-supreme-modules-for-divi' ),
+            'all_items'          => esc_html__( 'All Templates', 'dsm-supreme-modules-for-divi' ),
+            'view_item'          => esc_html__( 'View Template', 'dsm-supreme-modules-for-divi' ),
+            'search_items'       => esc_html__( 'Search Templates', 'dsm-supreme-modules-for-divi' ),
+            'not_found'          => esc_html__( 'Nothing found', 'dsm-supreme-modules-for-divi' ),
+            'not_found_in_trash' => esc_html__( 'Nothing found in Trash', 'dsm-supreme-modules-for-divi' ),
+            'parent_item_colon'  => '',
+        );
+
+        $args = array(
+            'labels'             => $labels,
+            'public'             => false,
+            'publicly_queryable' => true,
+            'show_in_menu' => false,
+            'show_ui'            => true,
+            'can_export'         => true,
+            'show_in_nav_menus'  => true,
+            'has_archive'        => true,
+            'rewrite' => array(
+                'slug' => 'header-footer',
+                'with_front' => false
+            ),
+            'capability_type'    => 'post',
+            'hierarchical'       => false,
+            'menu_position'      => null,
+            'supports'           => array( 'title', 'author', 'editor', 'thumbnail', 'revisions', 'custom-fields' ),
+        );
+
+        register_post_type( 'dsm_header_footer', $args );
+    }
+    endif;
+    add_action( 'init', 'dsm_register_posttypes', 0 );
+
+    function dsm_load_headerfooter_template($template) {
+        global $post;
+
+        if ($post->post_type == 'dsm_header_footer' && $template !== locate_template(array('page-template-blank.php'))){
+            return plugin_dir_path( __FILE__ ) . 'templates/page-template-blank.php';
+        }
+
+        return $template;
+    }
+
+    add_filter('single_template', 'dsm_load_headerfooter_template');
+
+
+    function dsm_header_footer_meta_box_options($post) {
+        wp_nonce_field( 'dsm-header-footer-meta-box-nonce', 'dsm-header-footer-meta-box-nonce' );
+        ?>
+            <p>
+                <label for="dsm-header-footer-meta-box-options" style="display: block; font-weight: bold; margin-bottom: 5px;">Assign template to:</label>
+                <select name="dsm-header-footer-meta-box-options">
+                    <?php 
+                        $option_values = array(
+                            'footer' => __( 'Footer', 'dsm-supreme-modules-for-divi' ),
+                            'header'   => __( 'Header (Not available)', 'dsm-supreme-modules-for-divi' ),
+                        );
+
+                        foreach($option_values as $key => $value) {
+                            if($key == get_post_meta($post->ID, 'dsm-header-footer-meta-box-options', true)) {
+                                ?>
+                                    <option value="<?php echo $key; ?>" selected><?php echo $value; ?></option>
+                                <?php    
+                            }
+                            else {
+                                ?>
+                                    <option value="<?php echo $key; ?>"><?php echo $value; ?></option>
+                                <?php
+                            }
+                        }
+                    ?>
+                </select>
+            </p>
+            <p>
+                <label for="dsm-css-classes-meta-box-options" style="display: block; font-weight: bold; margin-bottom: 5px;">CSS Classes:</label>
+                <input name="dsm-css-classes-meta-box-options" style="width:100%;" type="text" value="<?php echo get_post_meta($post->ID, 'dsm-css-classes-meta-box-options', true); ?>">
+            </p>
+            <label for="dsm-remove-default-footer-meta-box-options" style="display: block; font-weight: bold; margin-bottom: 5px;">Remove default Divi footer</label>
+            <select name="dsm-remove-default-footer-meta-box-options">
+                <?php 
+                    $option_values = array(
+                        'no' => __( 'No', 'dsm-supreme-modules-for-divi' ),
+                        'yes'   => __( 'Yes', 'dsm-supreme-modules-for-divi' ),
+                    );
+
+                    foreach($option_values as $key => $value) {
+                        if($key == get_post_meta($post->ID, 'dsm-remove-default-footer-meta-box-options', true)) {
+                            ?>
+                                <option value="<?php echo $key; ?>" selected><?php echo $value; ?></option>
+                            <?php    
+                        }
+                        else {
+                            ?>
+                                <option value="<?php echo $key; ?>"><?php echo $value; ?></option>
+                            <?php
+                        }
+                    }
+                ?>
+            </select>
+        <?php  
+    }
+
+    function dsm_add_header_footer_meta_box() {
+        add_meta_box('dsm_header_footer_meta_box', 'Divi Header & Footer', 'dsm_header_footer_meta_box_options', 'dsm_header_footer', 'side', 'high', null);
+    }
+
+    add_action("add_meta_boxes", "dsm_add_header_footer_meta_box");
+
+    function dsm_save_header_footer_meta_box($post_id, $post, $update) {
+        if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+            return;
+        }
+
+        if ( ! isset( $_POST['dsm-header-footer-meta-box-nonce'] ) || ! wp_verify_nonce( $_POST['dsm-header-footer-meta-box-nonce'], 'dsm-header-footer-meta-box-nonce' ) ) {
+            return;
+        }
+
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            return;
+        }
+
+        $slug = 'dsm_header_footer';
+        if ( $slug != $post->post_type ) {
+            return $post_id;
+        }
+
+        if ( isset( $_POST['dsm-header-footer-meta-box-options'] ) ) {
+            update_post_meta( $post_id, 'dsm-header-footer-meta-box-options', esc_attr( $_POST['dsm-header-footer-meta-box-options'] ) );
+        }
+
+        if ( isset( $_POST['dsm-css-classes-meta-box-options'] ) ) {
+            update_post_meta( $post_id, 'dsm-css-classes-meta-box-options', sanitize_text_field( $_POST['dsm-css-classes-meta-box-options'] ) );
+        }
+
+        if ( isset( $_POST['dsm-remove-default-footer-meta-box-options'] ) ) {
+            update_post_meta( $post_id, 'dsm-remove-default-footer-meta-box-options', esc_attr( $_POST['dsm-remove-default-footer-meta-box-options'] ) );
+        }
+    }
+
+    add_action('save_post', 'dsm_save_header_footer_meta_box', 10, 3);
+
+    function dsm_custom_footer() {
+        $footer_args = array(
+            'post_type' => 'dsm_header_footer',
+            'meta_key'     => 'dsm-header-footer-meta-box-options',
+            'meta_value'   => 'footer',
+            'meta_type'    => 'post',
+            'meta_query'     => array(
+                array(
+                    'key'     => 'dsm-header-footer-meta-box-options',
+                    'value'   => 'footer',
+                    'compare' => '==',
+                    'type'    => 'post',
+                ),
+            ),
+        );
+
+        $footer_template = new WP_Query(
+            $footer_args
+        );
+
+        $footer_css_args = array(
+            'post_type' => 'dsm_header_footer',
+            'meta_key'     => 'dsm-css-classes-meta-box-options',
+            'value' => '',
+            'meta_type'    => 'post',
+            'meta_query'     => array(
+                array(
+                    'key'     => 'dsm-css-classes-meta-box-options',
+                    'value'   => '',
+                    'compare' => '!=',
+                    'type'    => 'post',
+                ),
+            ),
+        );
+
+        $footer_css_template = new WP_Query(
+            $footer_css_args
+        );
+
+        if ( $footer_template->have_posts() ) {
+            $footer_template_ID = $footer_template->post->ID;
+            $footer_template_shortcode = apply_filters('the_content', get_post_field('post_content', $footer_template_ID));
+            $footer_template_css = get_post_custom($footer_template_ID);
+
+            if ( $footer_template_css['dsm-css-classes-meta-box-options'][0] != '' ) {
+                $footer_template_css_output = get_post_meta( $footer_css_template->post->ID, 'dsm-css-classes-meta-box-options', true );
+            } else {
+                $footer_template_css_output = '';
+            }
+            
+            echo '<footer class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
+        }
+    }
+
+    add_action('et_after_main_content', 'dsm_custom_footer');
+
+    function dsm_custom_footer_settings() {
+        $footer_args = array(
+            'post_type' => 'dsm_header_footer',
+            'meta_key'     => 'dsm-header-footer-meta-box-options',
+            'meta_value'   => 'footer',
+            'meta_type'    => 'post',
+            'meta_query'     => array(
+                array(
+                    'key'     => 'dsm-header-footer-meta-box-options',
+                    'value'   => 'footer',
+                    'compare' => '==',
+                    'type'    => 'post',
+                ),
+            ),
+        );
+
+        $footer_template = new WP_Query(
+            $footer_args
+        );
+
+        if ( $footer_template->have_posts() ) {
+            $footer_template_ID = $footer_template->post->ID;
+            $footer_template_css = get_post_custom($footer_template_ID);
+
+            if ( $footer_template_css['dsm-remove-default-footer-meta-box-options'][0] == 'yes' ) {
+                echo '<style id="dsm-footer-css" type="text/css">footer#main-footer { display: none; }</style>';
+            }
+        }
+    }
+
+    add_action( 'wp_print_scripts', 'dsm_custom_footer_settings', 30 );
+
+    function dsm_header_footer_admin_notice($post) {
+        $current_screen = get_current_screen();
+        
+        if ( $current_screen->post_type === 'dsm_header_footer' ) { ?>
+            <div class="notice notice-info">
+                <p><?php _e( 'Notice: This will only work for the Divi Theme. Once ElegantThemes updated their Template Hook on Extra Theme, this feature will also be available. Currently only the footer template is available you. Please create one template and assign to the footer. If you do not see Divi Builder here, remember to Enable Divi Builder On Post Types in the Divi Options.', 'dsm-supreme-modules-for-divi' ); ?></p>
+            </div>
+        <?php }
+    }
+    add_action('admin_notices', 'dsm_header_footer_admin_notice');
+}
 //End

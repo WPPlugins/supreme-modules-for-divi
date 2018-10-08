@@ -382,7 +382,7 @@ class DSM_ContactForm7 extends ET_Builder_Module {
 
 	public function render( $attrs, $content = null, $render_slug ) {
 		$cf7_library = $this->props['cf7_library'];
-		$show_error_validation = $this->props['show_error_validation'];
+		$show_validation = $this->props['show_validation'];
 		$label_bottom_spacing              = $this->props['label_bottom_spacing'];
 		$input_background_color = $this->props['input_background_color'];
 		$file_background_color = $this->props['file_background_color'];
