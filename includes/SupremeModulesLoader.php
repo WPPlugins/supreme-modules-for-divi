@@ -339,14 +339,12 @@ function dsm_admin_footer_text( $footer_text ) {
 
 add_filter('admin_footer_text', 'dsm_admin_footer_text');
 
-/*
 if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) {
-    // Register Custom Post Type
-    if ( ! function_exists( 'dsm_register_posttypes' ) ) :
-    function dsm_register_posttypes() {
+    if ( ! function_exists( 'dsm_header_footer_posttypes' ) ) :
+    function dsm_header_footer_posttypes() {
         $labels = array(
-            'name'               => esc_html__( 'Header and Footer Templates', 'dsm-supreme-modules-for-divi' ),
-            'singular_name'      => esc_html__( 'Header and Footer Template', 'dsm-supreme-modules-for-divi' ),
+            'name'               => esc_html__( 'Divi Footer Templates', 'dsm-supreme-modules-for-divi' ),
+            'singular_name'      => esc_html__( 'Divi Footer Template', 'dsm-supreme-modules-for-divi' ),
             'add_new'            => esc_html__( 'Add New', 'dsm-supreme-modules-for-divi' ),
             'add_new_item'       => esc_html__( 'Add New Template', 'dsm-supreme-modules-for-divi' ),
             'edit_item'          => esc_html__( 'Edit Template', 'dsm-supreme-modules-for-divi' ),
@@ -381,7 +379,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         register_post_type( 'dsm_header_footer', $args );
     }
     endif;
-    add_action( 'init', 'dsm_register_posttypes', 0 );
+    add_action( 'init', 'dsm_header_footer_posttypes', 0 );
 
     function dsm_load_headerfooter_template($template) {
         global $post;
@@ -427,6 +425,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                 <label for="dsm-css-classes-meta-box-options" style="display: block; font-weight: bold; margin-bottom: 5px;">CSS Classes:</label>
                 <input name="dsm-css-classes-meta-box-options" style="width:100%;" type="text" value="<?php echo get_post_meta($post->ID, 'dsm-css-classes-meta-box-options', true); ?>">
             </p>
+            <p>
             <label for="dsm-remove-default-footer-meta-box-options" style="display: block; font-weight: bold; margin-bottom: 5px;">Remove default Divi footer</label>
             <select name="dsm-remove-default-footer-meta-box-options">
                 <?php 
@@ -449,6 +448,8 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                     }
                 ?>
             </select>
+            </p>
+            <p><?php _e( 'Tips: To have better experience with Visual Builder and the Footer Template, it is advisable that you either Disable the <b>Static CSS File Generation</b> or enable both <b>Static CSS File Generation and Output Styles Inline</b> during development in order to view the footer render properly in the Visual Builder.', 'dsm-supreme-modules-for-divi' ); ?></p>
         <?php  
     }
 
@@ -536,12 +537,17 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
             $footer_template_css = get_post_custom($footer_template_ID);
 
             if ( $footer_template_css['dsm-css-classes-meta-box-options'][0] != '' ) {
-                $footer_template_css_output = get_post_meta( $footer_css_template->post->ID, 'dsm-css-classes-meta-box-options', true );
+
+                $footer_template_css_output = do_shortcode("get_post_meta( $footer_css_template->post->ID, 'dsm-css-classes-meta-box-options', true )");
             } else {
                 $footer_template_css_output = '';
             }
-            
-            echo '<footer class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
+
+            if ( !et_core_is_fb_enabled() ) {
+                echo '<footer id="dsm-footer" class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
+            } else {
+                wp_enqueue_script('dsm-header-footer');
+            }
         }
     }
 
@@ -584,11 +590,10 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         
         if ( $current_screen->post_type === 'dsm_header_footer' ) { ?>
             <div class="notice notice-info">
-                <p><?php _e( 'Notice: This will only work for the Divi Theme. Once ElegantThemes updated their Template Hook on Extra Theme, this feature will also be available. Currently only the footer template is available you. Please create one template and assign to the footer. If you do not see Divi Builder here, remember to Enable Divi Builder On Post Types in the Divi Options.', 'dsm-supreme-modules-for-divi' ); ?></p>
+                <p><?php _e( 'Notice: This will only work for the Divi Theme. Once ElegantThemes updated their Template Hook on Extra Theme, this feature will also be available. Currently only the footer template is available you. Please create one template and assign to the footer. If you do not see Divi Builder here, remember to <a href="'. get_admin_url() .'/admin.php?page=et_divi_options#wrap-builder" target="_blank">Enable Divi Builder On Post Types</a> in the Divi Options.', 'dsm-supreme-modules-for-divi' ); ?></p>
             </div>
         <?php }
     }
     add_action('admin_notices', 'dsm_header_footer_admin_notice');
 }
-*/
 //End
