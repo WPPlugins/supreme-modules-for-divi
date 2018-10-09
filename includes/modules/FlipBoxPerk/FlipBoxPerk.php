@@ -113,7 +113,6 @@ class DSM_FlipBox_Perk extends ET_Builder_Module {
 	}
 
 	public function render( $attrs, $content = null, $render_slug ) {
-		$background_layout = $this->props['background_layout'];
 		$flipbox_effect = $this->props['flipbox_effect'];
 		$flipbox_speed = $this->props['flipbox_speed'];
 		$flipbox_height = $this->props['flipbox_height'];
@@ -142,11 +141,6 @@ class DSM_FlipBox_Perk extends ET_Builder_Module {
 				),
 			) );
 		}
-
-		$this->add_classname( array(
-			"et_pb_bg_layout_{$background_layout}",
-			//"et_pb_text_align_{$text_orientation}",
-		));
 
 		// Render module content
 		$output = sprintf(

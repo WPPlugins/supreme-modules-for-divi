@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,9 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.1.5 - 09.10.2018 =
+* Fixed: Flipbox PHP error.
+
 = 1.1.4 - 08.10.2018 =
 * Removed: Header and Footer Template Extension - Until further notice.
 

@@ -43,10 +43,6 @@ class DSM_FlipBox_Perk_Child extends ET_Builder_Module {
 			),
 			'custom_css' => array(
 				'toggles' => array(
-					'animation' => array(
-						'title'    => esc_html__( 'Animation', 'dsm-supreme-modules-for-divi' ),
-						'priority' => 90,
-					),
 					'attributes' => array(
 						'title'    => esc_html__( 'Attributes', 'dsm-supreme-modules-for-divi' ),
 						'priority' => 95,
@@ -546,7 +542,7 @@ class DSM_FlipBox_Perk_Child extends ET_Builder_Module {
 			'button_text'      => $button_text,
 			'button_url'       => $button_url,
 			'custom_icon'      => $custom_icon,
-			'url_new_window'   => $url_new_window,
+			'url_new_window'   => $button_url_new_window,
 			'display_button'   => '' !== $button_url && '' !== $button_text,
 		) );
 
@@ -562,10 +558,10 @@ class DSM_FlipBox_Perk_Child extends ET_Builder_Module {
 
 		if ( 'off' === $use_icon ) {
 			$image = ( '' !== trim( $image ) ) ? sprintf(
-				'<img src="%1$s" alt="%2$s" class="%3$s" />',
+				'<img src="%1$s" alt="%2$s" />',
 				esc_url( $image ),
-				esc_attr( $alt ),
-				esc_attr( " et_pb_animation_{$animation}" )
+				esc_attr( $alt )
+				//esc_attr( " et_pb_animation_{$animation}" )
 			) : '';
 		} else {
 			$icon_style = sprintf( 'color: %1$s;', esc_attr( $icon_color ) );
@@ -579,9 +575,9 @@ class DSM_FlipBox_Perk_Child extends ET_Builder_Module {
 			}
 
 			$image = ( '' !== $font_icon ) ? sprintf(
-				'<span class="et-pb-icon%2$s%3$s%4$s" style="%5$s">%1$s</span>',
+				'<span class="et-pb-icon%2$s%3$s" style="%4$s">%1$s</span>',
 				esc_attr( et_pb_process_font_icon( $font_icon ) ),
-				esc_attr( " et_pb_animation_{$animation}" ),
+				//esc_attr( " et_pb_animation_{$animation}" ),
 				( 'on' === $use_circle ? ' et-pb-icon-circle' : '' ),
 				( 'on' === $use_circle && 'on' === $use_circle_border ? ' et-pb-icon-circle-border' : '' ),
 				$icon_style
