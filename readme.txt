@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Divi Supreme Modules plugin enhances the experience and features found on Divi a
 
 Divi Supreme Modules plugin enhances the experience and features found on Divi and extend with custom creative modules to help you build amazing websites.
 
-Divi Supreme contains 11 Divi custom modules and more to come soon.
+Divi Supreme contains 12 Divi custom modules and more to come soon.
 
 - Supreme Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
 - Supreme Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
@@ -28,6 +28,7 @@ Divi Supreme contains 11 Divi custom modules and more to come soon.
 - Supreme Embed Twitter Timeline - Create Twitter Timeline Feed easily without any coding.
 - Supreme Contact Form 7 - Big fan of Contact Form 7 plugin? Now with Supreme Contact Form 7, you can select your contact Form from the dropdown list without having to go back and forth switching between Visual Builder and Contact Form 7 setting page copying the shortcode and adding to the Divi Code Module. Style your Input Fields, Button, Labels, Validation, Error Messages and more!
 - Supreme Embed Google Map - Embed Google Map right into your Divi's site easily without having to worry about anything else.
+- Supreme Text Badges - This will show a badge before or after the text. A great way to show highlighted/important text badge.
 
 Divi Supreme Extentions
 - Scheduled Content Visibility - This will extend the Visibility option in the the Section/Row's custom setting to allow you to show or hide the section or row with a specify date/time.  
@@ -78,6 +79,10 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.1.7 - 11.10.2018 =
+* Added: Supreme Text Badges Module.
+* Added: Embed Footer on Visual Builder in Footer Template.
+
 = 1.1.6 - 09.10.2018 =
 * Added: Footer Template Extension.
 

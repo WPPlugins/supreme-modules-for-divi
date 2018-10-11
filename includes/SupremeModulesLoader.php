@@ -403,7 +403,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                     <?php 
                         $option_values = array(
                             'footer' => __( 'Footer', 'dsm-supreme-modules-for-divi' ),
-                            'header'   => __( 'Header (Not available)', 'dsm-supreme-modules-for-divi' ),
+                            //'header'   => __( 'Header (Not available)', 'dsm-supreme-modules-for-divi' ),
                         );
 
                         foreach($option_values as $key => $value) {
@@ -436,6 +436,31 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
 
                     foreach($option_values as $key => $value) {
                         if($key == get_post_meta($post->ID, 'dsm-remove-default-footer-meta-box-options', true)) {
+                            ?>
+                                <option value="<?php echo $key; ?>" selected><?php echo $value; ?></option>
+                            <?php    
+                        }
+                        else {
+                            ?>
+                                <option value="<?php echo $key; ?>"><?php echo $value; ?></option>
+                            <?php
+                        }
+                    }
+                ?>
+            </select>
+            </p>
+            <p>
+            <label for="dsm-embed-footer-in-vb" style="display: block; font-weight: bold; margin-bottom: 5px;">Embed Footer in Visual Builder</label>
+            <span style="display:block; margin-bottom: 5px;">This will show the footer when using Visual Builder in other pages/post/custom post type.</span>
+            <select name="dsm-embed-footer-in-vb">
+                <?php 
+                    $option_values = array(
+                        'no' => __( 'No', 'dsm-supreme-modules-for-divi' ),
+                        'yes'   => __( 'Yes', 'dsm-supreme-modules-for-divi' ),
+                    );
+
+                    foreach($option_values as $key => $value) {
+                        if($key == get_post_meta($post->ID, 'dsm-embed-footer-in-vb', true)) {
                             ?>
                                 <option value="<?php echo $key; ?>" selected><?php echo $value; ?></option>
                             <?php    
@@ -488,6 +513,11 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         if ( isset( $_POST['dsm-remove-default-footer-meta-box-options'] ) ) {
             update_post_meta( $post_id, 'dsm-remove-default-footer-meta-box-options', esc_attr( $_POST['dsm-remove-default-footer-meta-box-options'] ) );
         }
+
+        if ( isset( $_POST['dsm-embed-footer-in-vb'] ) ) {
+            update_post_meta( $post_id, 'dsm-embed-footer-in-vb', sanitize_text_field( $_POST['dsm-embed-footer-in-vb'] ) );
+        }
+
     }
 
     add_action('save_post', 'dsm_save_header_footer_meta_box', 10, 3);
@@ -545,8 +575,6 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
 
             if ( !et_core_is_fb_enabled() ) {
                 echo '<footer id="dsm-footer" class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
-            } else {
-                wp_enqueue_script('dsm-header-footer');
             }
         }
     }
@@ -584,6 +612,40 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
     }
 
     add_action( 'wp_print_scripts', 'dsm_custom_footer_settings', 30 );
+
+    function dsm_embed_footer_vb() {
+        $show_footer_args = array(
+            'post_type' => 'dsm_header_footer',
+            'meta_key'     => 'dsm-embed-footer-in-vb',
+            'meta_value'   => 'yes',
+            'meta_type'    => 'post',
+            'meta_query'     => array(
+                array(
+                    'key'     => 'dsm-embed-footer-in-vb',
+                    'value'   => 'yes',
+                    'compare' => '==',
+                    'type'    => 'post',
+                ),
+            ),
+        );
+
+        $show_footer_template = new WP_Query(
+            $show_footer_args
+        );
+
+        if ( $show_footer_template->have_posts() ) {
+            $footer_template_ID = $show_footer_template->post->ID;
+            $footer_template_vb = get_post_custom($footer_template_ID);
+
+            if ( $footer_template_vb['dsm-embed-footer-in-vb'][0] == 'yes' ) {
+                if ( et_core_is_fb_enabled() ) {
+                    wp_enqueue_script('dsm-header-footer');
+                }
+            }
+        }
+    }
+
+    add_action( 'et_after_main_content', 'dsm_embed_footer_vb' );
 
     function dsm_header_footer_admin_notice($post) {
         $current_screen = get_current_screen();

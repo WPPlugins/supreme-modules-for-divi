@@ -8,7 +8,8 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_comments,
 .et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_google_map,
-.et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline {
+.et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline,
+.et-db #et-boc .et-fb-modules-list li.dsm_text_badges {
     background: #6b09eb;
     color: #fff;
     font-size: 10px;
@@ -16,7 +17,8 @@
 
 .et-db #et-boc .et-fb-modules-list li.dsm_typing_effect:before,
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_feed:before,
-.et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:before {
+.et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:before,
+.et-db #et-boc .et-fb-modules-list li.dsm_text_badges:before {
     font-family: ETmodules !important;
 }
 
@@ -31,6 +33,7 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_google_map:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:hover,
+.et-db #et-boc .et-fb-modules-list li.dsm_text_badges:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:active,
@@ -42,6 +45,7 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_google_map:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:active,
+.et-db #et-boc .et-fb-modules-list li.dsm_text_badges:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:focus,
@@ -52,7 +56,8 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_facebook_comments:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_contact_form_7:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_google_map:focus,
-.et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:focus {
+.et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:focus,
+.et-db #et-boc .et-fb-modules-list li.dsm_text_badges:focus {
     background: rgba(107, 9, 235, 0.78);
     color: #fff;
 }
