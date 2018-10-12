@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.1.8 - 11.10.2018 =
+* Enhanced: Contact Form 7 Module where dropdown list is not rendering on first time use. Inserted '-- Select Contact Form 7 --' on the first select list to prevent this. 
+
 = 1.1.7 - 11.10.2018 =
 * Added: Supreme Text Badges Module.
 * Added: Embed Footer on Visual Builder in Footer Template.

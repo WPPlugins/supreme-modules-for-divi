@@ -555,7 +555,11 @@ function dsm_get_contact_form_7() {
 		'post_type' => 'wpcf7_contact_form',
 		'posts_per_page' => - 1
 	);
-	$dsm_cf7_library_list = [];
+
+	$dsm_cf7_library_list = [
+		'0' => esc_html__( '-- Select Contact Form 7 --', 'dsm-supreme-modules-for-divi' ),
+	];
+
 	if ( $categories = get_posts($args) ) {
 		foreach($categories as $category) {
 			(int)$dsm_cf7_library_list[$category->ID] = $category->post_title;
