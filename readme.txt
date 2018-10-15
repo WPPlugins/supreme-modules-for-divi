@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ Divi Supreme contains 13 Divi custom modules and more to come soon.
 - Supreme Menu - Display your WordPress menu and design it in whatever way you want. Use it for Footer or Sidebar.
 
 Divi Supreme Extentions
+
 - Scheduled Content Visibility - This will extend the Visibility option in the the Section/Row's custom setting to allow you to show or hide the section or row with a specify date/time.  
 - Footer Template (Beta) - Designing Divi's footer is one of the most challenging thing ever. Without programming background knowledgde, you have to deal with time and the learning process. But with Footer Template, now you can design your footer using Visual Builder and assign them to the Footer Template. As easy as that, No coding required. Don't spend time finding those layout global module ID because you don't have to. Just 2 easy steps: Create a Footer Template using Visual Builder, then assign them to footer. That's it! Save time = Smarter. 
 
@@ -80,6 +81,9 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.2.1 - 15.10.2018 =
+* Fixed: Typing Effect Module looping option not working on Visual Builder.
+
 = 1.2.0 - 15.10.2018 =
 * Enhanced: Footer template embed on Visual Builder option will not show up when designing footer with Visual Builder.
 * Changed: Notify first time user to re-save their WordPress permalinks before using Footer template.
