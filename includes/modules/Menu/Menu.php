@@ -51,7 +51,7 @@ class DSM_NavMenu extends ET_Builder_Module {
 					),
 				),
 				'menu' => array(
-					'label'    => esc_html__( 'Menu', 'et_builder' ),
+					'label'    => esc_html__( 'Menu', 'dsm-supreme-modules-for-divi' ),
 					'css'      => array(
 						'main' => '%%order_class%% ul.dsm-menu li a',
 						'plugin_main' => '%%order_class%% ul.dsm-menu li a'
@@ -105,14 +105,14 @@ class DSM_NavMenu extends ET_Builder_Module {
 		$et_accent_color = et_builder_accent_color();
 		return array(
 			'title' => array(
-				'label'           => esc_html__( 'Menu Title', 'et_builder' ),
+				'label'           => esc_html__( 'Menu Title', 'dsm-supreme-modules-for-divi' ),
 				'type'            => 'text',
 				'option_category' => 'basic_option',
-				'description'     => esc_html__( 'The title will appear above the menu.', 'et_builder' ),
+				'description'     => esc_html__( 'The title will appear above the menu.', 'dsm-supreme-modules-for-divi' ),
 				'toggle_slug'     => 'main_content',
 			),
 			'title_bottom_gap' => array(
-				'label'           => esc_html__( 'Bottom Gap', 'et_builder' ),
+				'label'           => esc_html__( 'Bottom Gap', 'dsm-supreme-modules-for-divi' ),
 				'type'            => 'range',
 				'option_category' => 'layout',
 				'mobile_options'  => true,
@@ -123,15 +123,15 @@ class DSM_NavMenu extends ET_Builder_Module {
 				'default'		  => '10px',
 			),
 			'menu_id' => array(
-				'label'           => esc_html__( 'Menu', 'et_builder' ),
+				'label'           => esc_html__( 'Menu', 'dsm-supreme-modules-for-divi' ),
 				'type'            => 'select',
 				'option_category' => 'basic_option',
 				'options'         => et_builder_get_nav_menus_options(),
 				'description'     => sprintf(
 					'<p class="description">%2$s. <a href="%1$s" target="_blank">%3$s</a>.</p>',
 					esc_url( admin_url( 'nav-menus.php' ) ),
-					esc_html__( 'Select a menu that should be used in the module', 'et_builder' ),
-					esc_html__( 'Click here to create new menu', 'et_builder' )
+					esc_html__( 'Select a menu that should be used in the module', 'dsm-supreme-modules-for-divi' ),
+					esc_html__( 'Click here to create new menu', 'dsm-supreme-modules-for-divi' )
 				),
 				'toggle_slug'      => 'main_content',
 				'computed_affects' => array(
@@ -139,7 +139,7 @@ class DSM_NavMenu extends ET_Builder_Module {
 				),
 			),
 			'menu_link_text_color' => array(
-				'label'        => esc_html__( 'Menu Link Color', 'et_builder' ),
+				'label'        => esc_html__( 'Menu Link Color', 'dsm-supreme-modules-for-divi' ),
 				'type'         => 'color-alpha',
 				'custom_color' => true,
 				'tab_slug'     => 'advanced',
@@ -147,15 +147,15 @@ class DSM_NavMenu extends ET_Builder_Module {
 				'hover'        => 'tabs',
 			),
 			'list_style_type' => array(
-				'label'           => esc_html__( 'List Style Type', 'et_builder' ),
+				'label'           => esc_html__( 'List Style Type', 'dsm-supreme-modules-for-divi' ),
 				'type'            => 'select',
 				'option_category' => 'layout',
 				'options'         => array(
-					'none'  => esc_html__( 'None', 'et_builder' ),
-					'disc'  => esc_html__( 'Disc', 'et_builder' ),
-					'circle' => esc_html__( 'Circle', 'et_builder' ),
-					'decimal' => esc_html__( 'Decimal', 'et_builder' ),
-					'square' => esc_html__( 'Square', 'et_builder' ),
+					'none'  => esc_html__( 'None', 'dsm-supreme-modules-for-divi' ),
+					'disc'  => esc_html__( 'Disc', 'dsm-supreme-modules-for-divi' ),
+					'circle' => esc_html__( 'Circle', 'dsm-supreme-modules-for-divi' ),
+					'decimal' => esc_html__( 'Decimal', 'dsm-supreme-modules-for-divi' ),
+					'square' => esc_html__( 'Square', 'dsm-supreme-modules-for-divi' ),
 				),
 				'default_on_front' => 'disc',
 				'tab_slug'        => 'advanced',
@@ -239,7 +239,7 @@ class DSM_NavMenu extends ET_Builder_Module {
 					? sprintf( '<li%1$s><a href="%2$s">%3$s</a></li>',
 						( is_home() ? ' class="current_page_item"' : '' ),
 						esc_url( home_url( '/' ) ),
-						esc_html__( 'Home', 'et_builder' )
+						esc_html__( 'Home', 'dsm-supreme-modules-for-divi' )
 					)
 					: ''
 				)

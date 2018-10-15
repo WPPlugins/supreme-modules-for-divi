@@ -639,7 +639,9 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
 
             if ( $footer_template_vb['dsm-embed-footer-in-vb'][0] == 'yes' ) {
                 if ( et_core_is_fb_enabled() ) {
-                    wp_enqueue_script('dsm-header-footer');
+                    if ( 'dsm_header_footer' !== get_post_type( get_the_ID() ) ) { 
+                        wp_enqueue_script('dsm-header-footer');
+                    }
                 }
             }
         }
@@ -652,7 +654,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         
         if ( $current_screen->post_type === 'dsm_header_footer' ) { ?>
             <div class="notice notice-info">
-                <p><?php _e( 'Notice: This will only work for the Divi Theme. Once ElegantThemes updated their Template Hook on Extra Theme, this feature will also be available. Currently only the footer template is available you. Please create one template and assign to the footer. If you do not see Divi Builder here, remember to <a href="'. get_admin_url() .'/admin.php?page=et_divi_options#wrap-builder" target="_blank">Enable Divi Builder On Post Types</a> in the Divi Options.', 'dsm-supreme-modules-for-divi' ); ?></p>
+                <p><?php _e( 'Notice: For first time user, please re-save your <a href="'. get_admin_url() .'options-permalink.php"  target="_blank">Permalinks</a> again to flush the rewrite rules in order view them in Visual Builder. This will only work for the Divi Theme. Once ElegantThemes updated their Template Hook on Extra Theme, this feature will also be available. Currently only the footer template is available you. Please create one template and assign to the footer. If you do not see Divi Builder here, remember to <a href="'. get_admin_url() .'admin.php?page=et_divi_options#wrap-builder" target="_blank">Enable Divi Builder On Post Types</a> in the Divi Options.', 'dsm-supreme-modules-for-divi' ); ?></p>
             </div>
         <?php }
     }

@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.1.9
+Stable tag: 1.2.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,11 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.2.0 - 15.10.2018 =
+* Enhanced: Footer template embed on Visual Builder option will not show up when designing footer with Visual Builder.
+* Changed: Notify first time user to re-save their WordPress permalinks before using Footer template.
+* Renamed: text-domain for Supreme Menu Module.
+
 = 1.1.9 - 15.10.2018 =
 * Added: Supreme Menu Module.
 
