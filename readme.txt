@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,19 +17,19 @@ Divi Supreme Modules plugin enhances the experience and features found on Divi a
 
 Divi Supreme contains 13 Divi custom modules and more to come soon.
 
-- Supreme Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
-- Supreme Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
-- Supreme Text Divider - This allow you to create an organized and beautiful to read headlines with many border styles to choose from with the text in-between the Dividers.
-- Supreme Image - This allow you to transform the image using 3D transformation. Rotate it like the way you always wanted without coding.
-- Supreme Typing - An Animated Typing Effect.
-- Supreme Button - Allow you to have two buttons with a separator text in between. 10 types of hover animation to choose from.
-- Supreme Facebook Feed - Create Facebook Page Feed easily without having to embed them again.
-- Supreme Facebook Comments - Create Facebook Page Comments easily without having to embed them again.
-- Supreme Embed Twitter Timeline - Create Twitter Timeline Feed easily without any coding.
-- Supreme Contact Form 7 - Big fan of Contact Form 7 plugin? Now with Supreme Contact Form 7, you can select your contact Form from the dropdown list without having to go back and forth switching between Visual Builder and Contact Form 7 setting page copying the shortcode and adding to the Divi Code Module. Style your Input Fields, Button, Labels, Validation, Error Messages and more!
-- Supreme Embed Google Map - Embed Google Map right into your Divi's site easily without having to worry about anything else.
-- Supreme Text Badges - This will show a badge before or after the text. A great way to show highlighted/important text badge.
-- Supreme Menu - Display your WordPress menu and design it in whatever way you want. Use it for Footer or Sidebar.
+- Supreme Divi Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
+- Supreme Divi Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
+- Supreme Divi Text Divider - This allow you to create an organized and beautiful to read headlines with many border styles to choose from with the text in-between the Dividers.
+- Supreme Divi Image - This allow you to transform the image using 3D transformation. Rotate it like the way you always wanted without coding.
+- Supreme Divi Typing - An Animated Typing Effect.
+- Supreme Divi Button - Allow you to have two buttons with a separator text in between. 10 types of hover animation to choose from and also have video popup that supports: YouTube, Vimeo and Dailymotion!
+- Supreme Divi Facebook Feed - Create Facebook Page Feed easily without having to embed them again.
+- Supreme Divi Facebook Comments - Create Facebook Page Comments easily without having to embed them again.
+- Supreme Divi Embed Twitter Timeline - Create Twitter Timeline Feed easily without any coding.
+- Supreme Divi Contact Form 7 - Big fan of Contact Form 7 plugin? Now with Supreme Contact Form 7, you can select your contact Form from the dropdown list without having to go back and forth switching between Visual Builder and Contact Form 7 setting page copying the shortcode and adding to the Divi Code Module. Style your Input Fields, Button, Labels, Validation, Error Messages and more!
+- Supreme Divi Embed Google Map - Embed Google Map right into your Divi's site easily without having to worry about anything else.
+- Supreme Divi Text Badges - This will show a badge before or after the text. A great way to show highlighted/important text badge.
+- Supreme Divi Menu - Display your WordPress menu and design it in whatever way you want. Use it for Footer or Sidebar.
 
 Divi Supreme Extentions
 
@@ -81,6 +81,12 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.2.2 - 21.10.2018 =
+* Added: Video Popup on Supreme Button that supports: YouTube, Vimeo and DailyMotion!
+* Removed: Links Option on Supreme Button module.
+* Enhanced: Visual Builder for Supreme Button module and responsive setting.
+* Enhanced: Flush method for first time user when using Footer Template Extension.
+
 = 1.2.1 - 15.10.2018 =
 * Fixed: Typing Effect Module looping option not working on Visual Builder.
 

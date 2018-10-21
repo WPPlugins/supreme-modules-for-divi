@@ -112,6 +112,7 @@ class DSM_Button extends ET_Builder_Module {
 			),
 			'background'            => false,
 			'max_width'             => false,
+			'link_options'          => false,
 		);
 	}
 
@@ -131,6 +132,18 @@ class DSM_Button extends ET_Builder_Module {
 				'description'     => esc_html__( 'Enter the URL for the Button.', 'dsm-supreme-modules-for-divi' ),
 				'toggle_slug'     => 'links',
 			),
+			'button_one_video_popup' => array(
+		        'label'            => esc_html__( 'Use as Video Popup', 'dsm-supreme-modules-for-divi' ),
+		        'type'             => 'yes_no_button',
+		        'option_category'  => 'configuration',
+		        'options'          => array(
+		          'off' => esc_html__( 'No', 'et_builder' ),
+		          'on'  => esc_html__( 'Yes', 'et_builder' ),
+		        ),
+		        'toggle_slug'      => 'links',
+		        'description'     => esc_html__( 'Put the Video link on the Button #1 URL. Copy the video URL link and paste it here. Support: YouTube, Vimeo and Dailymotion.', 'dsm-supreme-modules-for-divi' ),
+		        'default_on_front' => 'off',
+		    ),
 			'button_one_url_new_window' => array(
 				'label'            => esc_html__( 'Url Opens', 'dsm-supreme-modules-for-divi' ),
 				'type'             => 'select',
@@ -157,6 +170,18 @@ class DSM_Button extends ET_Builder_Module {
 				'description'     => esc_html__( 'Enter the URL for the Button.', 'dsm-supreme-modules-for-divi' ),
 				'toggle_slug'     => 'links',
 			),
+			'button_two_video_popup' => array(
+		        'label'            => esc_html__( 'Use as Video Popup', 'dsm-supreme-modules-for-divi' ),
+		        'type'             => 'yes_no_button',
+		        'option_category'  => 'configuration',
+		        'options'          => array(
+		          'off' => esc_html__( 'No', 'et_builder' ),
+		          'on'  => esc_html__( 'Yes', 'et_builder' ),
+		        ),
+		        'toggle_slug'      => 'links',
+		        'description'     => esc_html__( 'Put the Video link on the Button #2 URL. Copy the video URL link and paste it here. Support: YouTube, Vimeo and Dailymotion.', 'dsm-supreme-modules-for-divi' ),
+		        'default_on_front' => 'off',
+		    ),
 			'button_two_url_new_window' => array(
 				'label'            => esc_html__( 'Url Opens', 'dsm-supreme-modules-for-divi' ),
 				'type'             => 'select',
@@ -252,9 +277,11 @@ class DSM_Button extends ET_Builder_Module {
 	function render( $attrs, $content = null, $render_slug ) {
 		$button_one_text              = $this->props['button_one_text'];
 		$button_one_url               = $this->props['button_one_url'];
+		$button_one_video_popup       = $this->props['button_one_video_popup'];
 		$button_one_rel               = $this->props['button_one_rel'];
 		$button_two_text              = $this->props['button_two_text'];
 		$button_two_url               = $this->props['button_two_url'];
+		$button_two_video_popup       = $this->props['button_two_video_popup'];
 		$button_two_rel               = $this->props['button_two_rel'];
 		$background_layout = $this->props['background_layout'];
 		$button_one_url_new_window    = $this->props['button_one_url_new_window'];
@@ -318,7 +345,7 @@ class DSM_Button extends ET_Builder_Module {
 		$button_output = '';
 
 		if ( '' !== $button_one_text ) {
-			$button_output .= sprintf('<a class="et_pb_button et_pb_button_one%5$s %7$s" %6$s href="%1$s"%3$s%4$s>%2$s</a>',
+			$button_output .= sprintf('<a class="et_pb_button et_pb_button_one%5$s%8$s %7$s" %6$s href="%1$s"%3$s%4$s>%2$s</a>',
 				esc_url( $button_one_url ),
 				esc_html( $button_one_text ),
 				( 'on' === $button_one_url_new_window ? ' target="_blank"' : '' ),
@@ -328,13 +355,14 @@ class DSM_Button extends ET_Builder_Module {
 				) : '',
 				'' !== $custom_icon_1 && 'on' === $button_custom_1 ? ' et_pb_custom_button_icon' : '',
 				$this->get_rel_attributes($button_one_rel),
-				esc_attr( $button_one_hover_animation )
+				esc_attr( $button_one_hover_animation ),
+				'off' !== $button_one_video_popup ? ' dsm-video-popup' : ''
 			);
 		}
 
 		if ( '' !== $button_two_text ) {
 			$button_output .= '<span class="dsm-button-separator">' . ( '' !== $separator_text ? $separator_text : '' ) . '</span>';
-			$button_output .= sprintf('<a class="et_pb_button et_pb_button_two%5$s %7$s" %6$s href="%1$s"%3$s%4$s>%2$s</a>',
+			$button_output .= sprintf('<a class="et_pb_button et_pb_button_two%5$s%8$s %7$s" %6$s href="%1$s"%3$s%4$s>%2$s</a>',
 				esc_url( $button_two_url ),
 				esc_html( $button_two_text ),
 				( 'on' === $button_two_url_new_window ? ' target="_blank"' : '' ),
@@ -344,28 +372,14 @@ class DSM_Button extends ET_Builder_Module {
 				) : '',
 				'' !== $custom_icon_2 && 'on' === $button_custom_2 ? ' et_pb_custom_button_icon' : '',
 				$this->get_rel_attributes($button_two_rel),
-				esc_attr( $button_two_hover_animation )
+				esc_attr( $button_two_hover_animation ),
+				'off' !== $button_two_video_popup ? ' dsm-video-popup' : ''
 			);
 		}
 
 		// Module classnames
 		$this->add_classname( "et_pb_bg_layout_{$background_layout}" );
 		$this->remove_classname( 'et_pb_module' );
-
-		// Render Button
-		/*
-		$button = $this->render_button( array(
-			'button_id'        => $this->module_id( false ),
-			'button_classname' => explode( ' ', $this->module_classname( $render_slug ) ),
-			'button_custom'    => $button_custom,
-			'button_one_rel'       => $button_one_rel,
-			'button_one_text'      => $button_one_text,
-			'button_one_url'       => $button_one_url,
-			'custom_icon'      => $custom_icon,
-			'has_wrapper'      => false,
-			'button_one_url_new_window'   => $button_one_url_new_window,
-		) );
-		*/
 
 		// Render module output
 		$output = sprintf(

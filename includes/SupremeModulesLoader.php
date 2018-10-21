@@ -2,6 +2,8 @@
 require_once plugin_dir_path( __FILE__ ) . 'class.settings-api.php';
 require_once plugin_dir_path( __FILE__ ) . 'class.page-settings.php';
 
+add_action( 'init', 'flush_rewrite_rules', 10 );
+
 /*Temporary fix*/
 if ( ! function_exists( 'et_core_is_fb_enabled' ) ):
 function et_core_is_fb_enabled() {
