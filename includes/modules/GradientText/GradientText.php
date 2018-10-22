@@ -34,7 +34,7 @@ class DSM_GradientText extends ET_Builder_Module {
 				'header' => array(
 					'label'    => esc_html__( 'Title', 'dsm-supreme-modules-for-divi' ),
 					'css'      => array(
-						'main' => '%%order_class%% h1.et_pb_module_header, %%order_class%% h2.et_pb_module_header, %%order_class%% h3.et_pb_module_header, %%order_class%% h4.et_pb_module_header, %%order_class%% h5.et_pb_module_header, %%order_class%% h6.et_pb_module_header',
+						'main' => '%%order_class%% h1.dsm-gradient-text, %%order_class%% h2.dsm-gradient-text, %%order_class%% h3.dsm-gradient-text, %%order_class%% h4.dsm-gradient-text, %%order_class%% h5.dsm-gradient-text, %%order_class%% h6.dsm-gradient-text',
 					),
 					'font_size' => array(
 						'default'      => '30px',
@@ -124,7 +124,7 @@ class DSM_GradientText extends ET_Builder_Module {
 		$header_level          = $this->props['header_level'];
 
 		if ( '' !== $gradient_text ) {
-			$gradient_text = sprintf( '<%1$s class="dsm-gradient-text et_pb_module_header">%2$s</%1$s>',
+			$gradient_text = sprintf( '<%1$s class="dsm-gradient-text">%2$s</%1$s>',
 				et_pb_process_header_level( $header_level, 'h1' ),
 				$gradient_text
 			);

@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.2.3 - 22.10.2018 =
+* Removed: Unused CSS Classname on the output rendering for Supreme Gradient Text Module.
+
 = 1.2.2 - 21.10.2018 =
 * Added: Video Popup on Supreme Button that supports: YouTube, Vimeo and DailyMotion!
 * Removed: Links Option on Supreme Button module.
