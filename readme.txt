@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.2.5 - 01.11.2018 =
+* Added: PHP version check because some users are still using very old PHP version for some reason.
+* Fixed: Flipbox Module wrong css classes.
+
 = 1.2.4 - 26.10.2018 =
 * Fixed: Scheduled Content Visibility hide feature not working.
 
