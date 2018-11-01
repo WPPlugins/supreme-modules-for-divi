@@ -3,7 +3,7 @@
 Plugin Name: Divi Supreme Modules
 Plugin URI:  https://suprememodules.com
 Description: Supreme Modules enhances the experience and features found on Divi and extend with custom creative modules to help you build amazing websites.
-Version:     1.2.5
+Version:     1.2.6
 Author:      Supreme Modules
 Author URI:  https://suprememodules.com/about-us/
 License:     GPL2
@@ -36,7 +36,7 @@ if ( version_compare(PHP_VERSION, '5.6', '<') ) {
 	add_action( 'admin_notices', 'dsm_admin_notice__php_version_error' );
 	return;
 } else {
-	define( 'DSM_VERSION', '1.2.5' );
+	define( 'DSM_VERSION', '1.2.6' );
 
 	if ( ! function_exists( 'dsm_initialize_extension' ) ):
 	/**
@@ -69,4 +69,26 @@ if ( version_compare(PHP_VERSION, '5.6', '<') ) {
 	}
 
 	add_action('admin_enqueue_scripts', 'load_custom_wp_admin_style');
+
+	register_activation_hook( __FILE__, 'dsm_plugin_activate' );
+
+	if ( ! function_exists( 'dsm_plugin_activate' ) ):
+	function dsm_plugin_activate() {
+	    flush_rewrite_rules();
+	    if ( ! get_option( 'dsm_flush_rewrite_rules_flag' ) ) {
+	        add_option( 'dsm_flush_rewrite_rules_flag', true );
+	    }
+	}
+	endif;
+
+	add_action( 'init', 'dsm_flush_rewrite_rules', 20 );
+
+	if ( ! function_exists( 'dsm_flush_rewrite_rules' ) ):
+	function dsm_flush_rewrite_rules() {
+	    if ( get_option( 'dsm_flush_rewrite_rules_flag' ) ) {
+	        flush_rewrite_rules();
+	        delete_option( 'dsm_flush_rewrite_rules_flag' );
+	    }
+	}
+	endif;
 }
