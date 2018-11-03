@@ -155,7 +155,7 @@ class DSM_Text_Badges extends ET_Builder_Module {
             ),
             'badges_background_color' => array(
                 'label'             => esc_html__( 'Background Color', 'dsm-supreme-modules-for-divi' ),
-                'type'              => 'color',
+                'type'              => 'color-alpha',
                 'custom_color'      => true,
                 'default' => $et_accent_color,
                 'tab_slug' => 'advanced',

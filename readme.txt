@@ -1,11 +1,11 @@
 === Divi Supreme Modules ===
-Contributors: divisupreme
+Contributors: divisupreme, kenng87
 Tags: Divi, Divi Module, Divi Custom Module, divi theme, divi builder, Divi Gradient Text, Divi Typing Effect, Divi 3D Image, Divi Image, Divi Text Divider, facebook feed, facebook comments
 Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,11 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.2.7 - 02.11.2018 =
+* Fixed: Replace Flipbox module with et_core_sanitized_previously().
+* Fixed: Text Divider module where $default variable is not define.
+* Fixed: Text Badges using wrong type for color option.
+
 = 1.2.6 - 02.11.2018 =
 * Enhanced: Flush method using register_activation_hook to add_option and delete_option method instead of running in init hook to prevent this from loading on every page load. 
 

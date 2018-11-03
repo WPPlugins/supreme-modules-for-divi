@@ -145,7 +145,7 @@ class DSM_FlipBox_Perk extends ET_Builder_Module {
 		// Render module content
 		$output = sprintf(
 			'<div class="dsm-flipbox%2$s">%1$s</div>',
-			et_sanitized_previously( $this->content ),
+			et_core_sanitized_previously( $this->content ),
 			esc_attr( " dsm-flipbox-effect-${flipbox_effect}" )
 		);
 

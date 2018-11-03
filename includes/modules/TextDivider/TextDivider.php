@@ -30,6 +30,13 @@ class DSM_Text_Divider extends ET_Builder_Module {
 			),
 		);
 
+		$style_option_name = sprintf( '%1$s-divider_style', $this->slug );
+		$global_divider_style = ET_Global_Settings::get_value( $style_option_name );
+
+		$this->defaults = array(
+			'divider_style'    => $global_divider_style && '' !== $global_divider_style ? $global_divider_style : 'solid',
+		);
+
 	}
 
 	public function get_advanced_fields_config() {
