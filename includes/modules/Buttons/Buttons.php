@@ -210,6 +210,33 @@ class DSM_Button extends ET_Builder_Module {
 				'description'     => esc_html__( 'Input your desired seprator text, or leave blank for no separator text in between the both buttons.', 'dsm-supreme-modules-for-divi' ),
 				'toggle_slug'     => 'separator',
 			),
+			'fullwidth_separator_text_on_mobile' => array(
+		        'label'            => esc_html__( 'Make Separator Text Fullwidth On Mobile', 'dsm-supreme-modules-for-divi' ),
+		        'type'             => 'yes_no_button',
+		        'option_category'  => 'configuration',
+		        'options'          => array(
+		          'off' => esc_html__( 'No', 'et_builder' ),
+		          'on'  => esc_html__( 'Yes', 'et_builder' ),
+		        ),
+		        'toggle_slug'      => 'separator',
+		        'description'     => esc_html__( 'This will make the Separator Text as fullwidth instead of inline-block.', 'dsm-supreme-modules-for-divi' ),
+		        'default_on_front' => 'off',
+		        'show_if' => array(
+		        	'remove_separator_text_on_mobile' => 'off',
+		        ),
+		    ),
+			'remove_separator_text_on_mobile' => array(
+		        'label'            => esc_html__( 'Remove Separator Text On Mobile', 'dsm-supreme-modules-for-divi' ),
+		        'type'             => 'yes_no_button',
+		        'option_category'  => 'configuration',
+		        'options'          => array(
+		          'off' => esc_html__( 'No', 'et_builder' ),
+		          'on'  => esc_html__( 'Yes', 'et_builder' ),
+		        ),
+		        'toggle_slug'      => 'separator',
+		        'description'     => esc_html__( 'This will remove Separator Text on mobile devices.', 'dsm-supreme-modules-for-divi' ),
+		        'default_on_front' => 'off',
+		    ),
 			'separator_gap' => array(
 				'label'             => esc_html__( 'Separator Gap', 'dsm-supreme-modules-for-divi' ),
 				'type'              => 'range',
@@ -298,6 +325,8 @@ class DSM_Button extends ET_Builder_Module {
 		$separator_gap_last_edited = $this->props['separator_gap_last_edited'];
 		$button_one_hover_animation = $this->props['button_one_hover_animation'];
 		$button_two_hover_animation = $this->props['button_two_hover_animation'];
+		$fullwidth_separator_text_on_mobile = $this->props['fullwidth_separator_text_on_mobile'];
+		$remove_separator_text_on_mobile = $this->props['remove_separator_text_on_mobile'];
 
 		if ( '' !== $separator_gap_tablet || '' !== $separator_gap_phone || '' !== $separator_gap ) {
 			$separator_gap_responsive_active = et_pb_get_responsive_status( $separator_gap_last_edited );
@@ -383,12 +412,14 @@ class DSM_Button extends ET_Builder_Module {
 
 		// Render module output
 		$output = sprintf(
-			'<div class="et_pb_button_module_wrapper et_pb_button_%3$s_wrapper %2$s et_pb_module">
+			'<div class="et_pb_button_module_wrapper et_pb_button_%3$s_wrapper %2$s et_pb_module%4$s%5$s">
 				%1$s
 			</div>',
 			$button_output,
 			sprintf( 'et_pb_button_alignment_%1$s', esc_attr( $button_alignment ) ),
-			$this->render_count()
+			$this->render_count(),
+			('off' !== $remove_separator_text_on_mobile ? ' dsm-button-separator-remove' : ''),
+			('off' !== $fullwidth_separator_text_on_mobile ? ' dsm-button-separator-fullwidth' : '')
 		);
 
 		return $output;

@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,9 +78,13 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 
 **Does it work with the Divi Visual Builder?**
 
-YES! At least Divi 3.1  onwards where they introduced the Divi Developer API.
+YES! At least Divi 3.1 onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.2.8 - 03.11.2018 =
+* Fixed: Supreme Button Module wrong css classes on frontend.
+* Added: Button separator text mobile option(Hide or show as fullwidth).
+
 = 1.2.7 - 02.11.2018 =
 * Fixed: Replace Flipbox module with et_core_sanitized_previously().
 * Fixed: Text Divider module where $default variable is not define.
