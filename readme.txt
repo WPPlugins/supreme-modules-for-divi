@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 YES! At least Divi 3.1 onwards where they introduced the Divi Developer API.
 
 == Changelog ==
+= 1.2.9 - 12.11.2018 =
+* Replaced: Supreme Button Module css classes on frontend.
+* Fixed: Supreme Facebook Feed and Supreme Facebook Comments alignment on Visual Builder and will use a temporary APP ID on first render.
+
 = 1.2.8 - 03.11.2018 =
 * Fixed: Supreme Button Module wrong css classes on frontend.
 * Added: Button separator text mobile option(Hide or show as fullwidth).

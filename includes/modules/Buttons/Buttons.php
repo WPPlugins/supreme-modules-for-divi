@@ -408,11 +408,10 @@ class DSM_Button extends ET_Builder_Module {
 
 		// Module classnames
 		$this->add_classname( "et_pb_bg_layout_{$background_layout}" );
-		$this->remove_classname( 'et_pb_module' );
 
 		// Render module output
 		$output = sprintf(
-			'<div class="et_pb_button_module_wrapper et_pb_button_%3$s_wrapper %2$s et_pb_module%4$s%5$s">
+			'<div class="et_pb_button_module_wrapper et_pb_button_%3$s_wrapper %2$s%4$s%5$s">
 				%1$s
 			</div>',
 			$button_output,
