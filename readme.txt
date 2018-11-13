@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.2.9
+Stable tag: 1.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ Divi is a great tool for building website, but without proper addons it might ta
 We support Divi's mission through the development of Divi custom modules that focus on beauty, subtle animations and visitor engagement. Whether you are a developer or a designer. Our goal is to give you the perfect tool that is build for Divi professionals.
 
 = Documentation and Support =
-- For more information about features, FAQs and documentation, check out our website at [Divi Supreme](https://suprememodules.com/).
+- For more information, check out the documentation at [Divi Supreme](https://docs.divisupreme.com/).
 
 == Installation ==
 
@@ -80,7 +80,15 @@ You must have Divi theme, Extra Theme or the Divi Builder installed in order for
 
 YES! At least Divi 3.1 onwards where they introduced the Divi Developer API.
 
+Divi Theme >= version 3.1
+Extra Theme >= version 2.1
+Divi Builder >= version 2.1
+PHP version >= 5.6
+
 == Changelog ==
+= 1.3 - 12.11.2018 =
+* Fixed: Footer Template CSS Classes Option
+
 = 1.2.9 - 12.11.2018 =
 * Replaced: Supreme Button Module css classes on frontend.
 * Fixed: Supreme Facebook Feed and Supreme Facebook Comments alignment on Visual Builder and will use a temporary APP ID on first render.

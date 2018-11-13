@@ -567,8 +567,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
             $footer_template_css = get_post_custom($footer_template_ID);
 
             if ( $footer_template_css['dsm-css-classes-meta-box-options'][0] != '' ) {
-
-                $footer_template_css_output = do_shortcode("get_post_meta( $footer_css_template->post->ID, 'dsm-css-classes-meta-box-options', true )");
+                $footer_template_css_output = get_post_meta( $footer_css_template->post->ID, 'dsm-css-classes-meta-box-options', true );
             } else {
                 $footer_template_css_output = '';
             }
