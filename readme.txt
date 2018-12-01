@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.3
+Stable tag: 1.3.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,10 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.3.1 - 1.12.2018 =
+* Added: Hover options for Supreme Image Module - Transform & Rotation!
+* Removed: Module link options for Supreme Image Module.
+
 = 1.3 - 12.11.2018 =
 * Fixed: Footer Template CSS Classes Option
 

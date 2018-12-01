@@ -85,6 +85,7 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 			'fonts'                 => false,
 			'text'                  => false,
 			'button'                => false,
+			'link_options'          => false,
 		);
 	}
 
@@ -146,7 +147,7 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 				'description'       => esc_html__( 'Here you can choose whether or not the image should open in Lightbox. Note: if you select to open the image in Lightbox, url options below will be ignored.', 'dsm-supreme-modules-for-divi' ),
 			),
 			'url' => array(
-				'label'           => esc_html__( 'Link URL', 'dsm-supreme-modules-for-divi' ),
+				'label'           => esc_html__( 'Image Link URL', 'dsm-supreme-modules-for-divi' ),
 				'type'            => 'text',
 				'option_category' => 'basic_option',
 				'depends_show_if' => 'off',
@@ -155,9 +156,10 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 				),
 				'description'     => esc_html__( 'If you would like your image to be a link, input your destination URL here. No link will be created if this field is left blank.', 'dsm-supreme-modules-for-divi' ),
 				'toggle_slug'     => 'link',
+				//'dynamic_content' => 'url',
 			),
 			'url_new_window' => array(
-				'label'             => esc_html__( 'Url Opens', 'dsm-supreme-modules-for-divi' ),
+				'label'             => esc_html__( 'Image Link Target', 'dsm-supreme-modules-for-divi' ),
 				'type'              => 'select',
 				'option_category'   => 'configuration',
 				'options'           => array(
@@ -201,6 +203,7 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 					'max'  => '90',
 					'step' => '1',
 				),
+				'hover'             => 'tabs',
 				//'responsive'      => true,
 			),
 			'dsm_rotate_x' => array(
@@ -218,6 +221,7 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 					'max'  => '90',
 					'step' => '1',
 				),
+				'hover'             => 'tabs',
 				//'responsive'      => true,
 			),
 			'dsm_rotate_z' => array(
@@ -235,6 +239,7 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 					'max'  => '90',
 					'step' => '1',
 				),
+				'hover'             => 'tabs',
 				//'responsive'      => true,
 			),
 			'use_overlay' => array(
@@ -349,11 +354,24 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 		$animation_style         = $this->props['animation_style'];
 		$perspective             = $this->props['perspective'];
 		$dsm_rotate_y             = $this->props['dsm_rotate_y'];
+		$dsm_rotate_y_hover       = $this->get_hover_value( 'dsm_rotate_y' );
+		$dsm_rotate_y__hover_enabled       = et_pb_hover_options()->is_enabled( 'dsm_rotate_y', $this->props );
 		$dsm_rotate_x             = $this->props['dsm_rotate_x'];
+		$dsm_rotate_x_hover       = $this->get_hover_value( 'dsm_rotate_x' );
+		$dsm_rotate_x__hover_enabled       = et_pb_hover_options()->is_enabled( 'dsm_rotate_x', $this->props );
 		$dsm_rotate_z             = $this->props['dsm_rotate_z'];
+		$dsm_rotate_z_hover       = $this->get_hover_value( 'dsm_rotate_z' );
+		$dsm_rotate_z__hover_enabled       = et_pb_hover_options()->is_enabled( 'dsm_rotate_z', $this->props );
+
+		$hover_transition_duration = $this->props['hover_transition_duration'];
+		$hover_transition_delay = $this->props['hover_transition_delay'];
+		$hover_transition_speed_curve = $this->props['hover_transition_speed_curve'];
 
 		$video_background          = $this->video_background();
 		$parallax_image_background = $this->get_parallax_image_background();
+
+		$wrapper_selector = '%%order_class%% .dsm-perspective-image-wrapper';
+		$image_style_hover = '';
 
 		// Handle svg image behaviour
 		$src_pathinfo = pathinfo( $src );
@@ -460,7 +478,7 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 		}
 
 		ET_Builder_Element::set_style( $render_slug, array(
-			'selector'    => '%%order_class%% .dsm-image-wrapper',
+			'selector'    => '%%order_class%% .dsm-perspective-image-wrapper',
 			'declaration' => sprintf(
 				'transform: perspective(%1$s) rotateY(%2$s) rotateX(%3$s) rotateZ(%4$s);',
 				esc_attr( $perspective ),
@@ -470,9 +488,34 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 			),
 		) );
 
+		if ( et_builder_is_hover_enabled( 'dsm_rotate_y', $this->props ) || et_builder_is_hover_enabled( 'dsm_rotate_x', $this->props ) || et_builder_is_hover_enabled( 'dsm_rotate_z', $this->props ) ) {
+			$image_style_hover = sprintf( 'transform: perspective(%4$s)%1$s%2$s%3$s;',
+				( et_builder_is_hover_enabled( 'dsm_rotate_y', $this->props ) ? esc_attr( " rotateY($dsm_rotate_y_hover)") : '' ),
+				( et_builder_is_hover_enabled( 'dsm_rotate_x', $this->props ) ? esc_attr( " rotateX($dsm_rotate_x_hover)") : '' ),
+				( et_builder_is_hover_enabled( 'dsm_rotate_z', $this->props ) ? esc_attr( " rotateZ($dsm_rotate_z_hover)") : '' ),
+				esc_attr( $perspective )
+			);
+		}
+
+		if ( '' !== $dsm_rotate_y_hover || '' !== $dsm_rotate_x_hover || '' !== $dsm_rotate_z_hover ) {
+			ET_Builder_Element::set_style( $render_slug, array(
+				'selector'    => $this->add_hover_to_order_class( $wrapper_selector ),
+				'declaration' => $image_style_hover,
+			) );
+			ET_Builder_Element::set_style( $render_slug, array(
+				'selector'    => '%%order_class%% .dsm-perspective-image-wrapper',
+				'declaration' => sprintf(
+					'transition: transform %1$s %3$s %2$s;',
+					esc_attr( $hover_transition_duration ),
+					esc_attr( $hover_transition_delay ),
+					esc_attr( $hover_transition_speed_curve )
+				),
+			) );
+		}
+
 		// Module classnames
-		
-		$class = "dsm-image-wrapper";
+
+		$class = "dsm-perspective-image-wrapper";
 		if ( ! in_array( $animation_style, array( '', 'none' ) ) ) {
 			$class .= ' et-waypoint';
 		}
@@ -500,8 +543,6 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 		);
 
 		return $output;
-
-		//return $this->_render_module_wrapper( $output, $render_slug );
 	}
 }
 
