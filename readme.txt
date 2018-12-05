@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ Divi Supreme contains 13 Divi custom modules and more to come soon.
 - Supreme Divi Text Divider - This allow you to create an organized and beautiful to read headlines with many border styles to choose from with the text in-between the Dividers.
 - Supreme Divi Image - This allow you to transform the image using 3D transformation. Rotate it like the way you always wanted without coding.
 - Supreme Divi Typing - An Animated Typing Effect.
-- Supreme Divi Button - Allow you to have two buttons with a separator text in between. 10 types of hover animation to choose from and also have video popup that supports: YouTube, Vimeo and Dailymotion!
+- Supreme Divi Button - Allow you to have two buttons with a separator text in between. 10 types of hover animation to choose from and also have image and video lightbox that supports: YouTube, Vimeo and Dailymotion!
 - Supreme Divi Facebook Feed - Create Facebook Page Feed easily without having to embed them again.
 - Supreme Divi Facebook Comments - Create Facebook Page Comments easily without having to embed them again.
 - Supreme Divi Embed Twitter Timeline - Create Twitter Timeline Feed easily without any coding.
@@ -86,6 +86,10 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.3.2 - 6.12.2018 =
+* Added: Image Lightbox for Supreme Button Module.
+* Renamed: Popup to Lightbox for Supreme Button Module.
+
 = 1.3.1 - 1.12.2018 =
 * Added: Hover options for Supreme Image Module - Transform & Rotation!
 * Removed: Module link options for Supreme Image Module.
