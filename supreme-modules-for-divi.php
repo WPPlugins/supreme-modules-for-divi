@@ -3,7 +3,7 @@
 Plugin Name: Divi Supreme Modules
 Plugin URI:  https://suprememodules.com
 Description: Supreme Modules enhances the experience and features found on Divi and extend with custom creative modules to help you build amazing websites.
-Version:     1.3.2
+Version:     1.3.3
 Author:      Supreme Modules
 Author URI:  https://suprememodules.com/about-us/
 License:     GPL2

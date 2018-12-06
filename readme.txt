@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,9 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.3.3 - 6.12.2018 =
+* Fixed: Margin and Padding for Supreme Button Module.
+
 = 1.3.2 - 6.12.2018 =
 * Added: Image Lightbox for Supreme Button Module.
 * Renamed: Popup to Lightbox for Supreme Button Module.

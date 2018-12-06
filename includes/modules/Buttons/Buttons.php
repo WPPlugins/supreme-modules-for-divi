@@ -92,8 +92,8 @@ class DSM_Button extends ET_Builder_Module {
 			),
 			'margin_padding' => array(
 				'css' => array(
-					'padding' => '%%order_class%%_wrapper %%order_class%%, %%order_class%%_wrapper %%order_class%%:hover',
-					'margin' => '%%order_class%%_wrapper',
+					'padding' => '%%order_class%%, %%order_class%%:hover',
+					'margin' => '%%order_class%%.dsm_button',
 					'important' => 'all',
 				),
 			),
