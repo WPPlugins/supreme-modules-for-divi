@@ -516,10 +516,11 @@ class DSM_Perspective_Image extends ET_Builder_Module {
 		// Module classnames
 
 		$class = "dsm-perspective-image-wrapper";
+		// Module classnames
 		if ( ! in_array( $animation_style, array( '', 'none' ) ) ) {
-			$class .= ' et-waypoint';
+			$this->add_classname( 'et-waypoint' );
 		}
-
+		
 		if ( 'on' === $is_overlay_applied ) {
 			$class .= ' et_pb_has_overlay';
 		}
