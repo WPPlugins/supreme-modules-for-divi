@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 5.0
 Requires PHP: 5.6
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Divi Supreme Modules plugin enhances the experience and features found on Divi a
 
 Divi Supreme Modules plugin enhances the experience and features found on Divi and extend with custom creative modules to help you build amazing websites.
 
-Divi Supreme contains 13 Divi custom modules and more to come soon.
+Divi Supreme contains 14 Divi custom modules and more to come soon.
 
 - Supreme Divi Gradient Text - By using Divi's built-in background gradient tool, this module allow you to have gradient text without coding.
 - Supreme Divi Flipbox - With 4 types of Flipbox effect to choose from (Flip Left, Flip Right, Flip Up and Flip Down), you can create stunning interactive content that converts. 
@@ -30,6 +30,7 @@ Divi Supreme contains 13 Divi custom modules and more to come soon.
 - Supreme Divi Embed Google Map - Embed Google Map right into your Divi's site easily without having to worry about anything else.
 - Supreme Divi Text Badges - This will show a badge before or after the text. A great way to show highlighted/important text badge.
 - Supreme Divi Menu - Display your WordPress menu and design it in whatever way you want. Use it for Footer or Sidebar.
+- Supreme Divi Price List - Create attractive and stunning Price List for your business with easy options. Perfect for menus, catalogs, product lists and any other list of featured items.
 
 Divi Supreme Extentions
 
@@ -86,6 +87,9 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.3.7 - 30.12.2018 =
+* Added: Divi Supreme Price List Module.
+
 = 1.3.6 - 16.12.2018 =
 * Fixed: Supreme BUtton Module Image and Video Lightbox not matched when turning on or off on the same button in Visual Builder.
 

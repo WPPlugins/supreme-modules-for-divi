@@ -10,7 +10,8 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_google_map,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_badges,
-.et-db #et-boc .et-fb-modules-list li.dsm_menu {
+.et-db #et-boc .et-fb-modules-list li.dsm_menu,
+.et-db #et-boc .et-fb-modules-list li.dsm_pricelist {
     background: #6b09eb;
     color: #fff;
     font-size: 10px;
@@ -36,6 +37,7 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_badges:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_menu:hover,
+.et-db #et-boc .et-fb-modules-list li.dsm_pricelist:hover,
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:active,
@@ -49,6 +51,7 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_badges:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_menu:active,
+.et-db #et-boc .et-fb-modules-list li.dsm_pricelist:active,
 .et-db #et-boc .et-fb-modules-list li.dsm_flipbox:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_perspective_image:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_divider:focus,
@@ -61,7 +64,8 @@
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_google_map:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_embed_twitter_timeline:focus,
 .et-db #et-boc .et-fb-modules-list li.dsm_text_badges:focus,
-.et-db #et-boc .et-fb-modules-list li.dsm_menu:focus {
+.et-db #et-boc .et-fb-modules-list li.dsm_menu:focus,
+.et-db #et-boc .et-fb-modules-list li.dsm_pricelist:focus {
     background: rgba(107, 9, 235, 0.78);
     color: #fff;
 }
