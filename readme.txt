@@ -3,9 +3,9 @@ Contributors: divisupreme, kenng87
 Tags: Divi, Divi Module, Divi Custom Module, divi theme, divi builder, Divi Gradient Text, Divi Typing Effect, Divi 3D Image, Divi Image, Divi Text Divider, facebook feed, facebook comments
 Donate link: https://suprememodules.com/
 Requires at least: 4.5
-Tested up to: 5.0
+Tested up to: 5.0.2
 Requires PHP: 5.6
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.3.8 - 02.01.2019 =
+* Fixed: et_divi_divider_style_choices() error on older Divi version.
+
 = 1.3.7 - 30.12.2018 =
 * Added: Divi Supreme Price List Module.
 
