@@ -54,7 +54,7 @@ class DSM_PriceList extends ET_Builder_Module {
 					'letter_spacing' => array(
 						'default' => '0px',
 					),
-					'header_level' => false,
+					'hide_header_level' => true,
 					'hide_text_align' => true,
 				),
 				'content' => array(

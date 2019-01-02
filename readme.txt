@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 5.0.2
 Requires PHP: 5.6
-Stable tag: 1.3.8
+Stable tag: 1.3.8.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.3.8.1 - 02.01.2019 =
+* Removed: Header level tags on Price List module.
+
 = 1.3.8 - 02.01.2019 =
 * Fixed: et_divi_divider_style_choices() error on older Divi version.
 
