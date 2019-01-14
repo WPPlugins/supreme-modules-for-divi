@@ -149,7 +149,7 @@ class DSM_FlipBox_Perk extends ET_Builder_Module {
 			esc_attr( " dsm-flipbox-effect-${flipbox_effect}" )
 		);
 
-		return $this->_render_module_wrapper( $output, $render_slug );
+		return $output;
 	}
 }
 

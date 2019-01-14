@@ -610,7 +610,7 @@ class DSM_FlipBox_Perk_Child extends ET_Builder_Module {
 		));
 
 		// Render module content
-		return sprintf(
+		$output = sprintf(
 			'%8$s
 			%7$s
 			%3$s
@@ -632,6 +632,8 @@ class DSM_FlipBox_Perk_Child extends ET_Builder_Module {
 			$video_background,
 			$parallax_image_background
 		);
+
+		return $output;
 	}
 }
 
