@@ -472,7 +472,7 @@ class DSM_Button extends ET_Builder_Module {
 				( 'on' === $button_two_url_new_window ? ' target="_blank"' : '' ),
 				'' !== $custom_icon_2 && 'on' === $button_custom_2 ? sprintf(
 					' data-icon="%1$s"',
-					esc_attr( et_pb_process_font_icon( $custom_icon_1 ) )
+					esc_attr( et_pb_process_font_icon( $custom_icon_2 ) )
 				) : '',
 				'' !== $custom_icon_2 && 'on' === $button_custom_2 ? ' et_pb_custom_button_icon' : '',
 				$this->get_rel_attributes($button_two_rel),
