@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 5.0.3
 Requires PHP: 5.6
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.4.1 - 04.02.2019 =
+* Added: Quick links(Settings, Documentation and Get Support) to plugin page.
+
 = 1.4.0 - 31.01.2019 =
 * Fixed: Button #2 icon not showing up on frontend for Supreme Module.
 * Fixed: Title font-size and header tag not rendering on Visual Builder for Menu module.

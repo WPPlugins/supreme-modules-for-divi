@@ -3,7 +3,7 @@
 Plugin Name: Divi Supreme Modules
 Plugin URI:  https://suprememodules.com
 Description: Supreme Modules enhances the experience and features found on Divi and extend with custom creative modules to help you build amazing websites.
-Version:     1.4.0
+Version:     1.4.1
 Author:      Supreme Modules
 Author URI:  https://suprememodules.com/about-us/
 License:     GPL2
@@ -36,7 +36,7 @@ if ( version_compare(PHP_VERSION, '5.6', '<') ) {
 	add_action( 'admin_notices', 'dsm_admin_notice__php_version_error' );
 	return;
 } else {
-	define( 'DSM_VERSION', '1.4.0' );
+	define( 'DSM_VERSION', '1.4.1' );
 
 	if ( ! function_exists( 'dsm_initialize_extension' ) ):
 	/**
@@ -91,4 +91,53 @@ if ( version_compare(PHP_VERSION, '5.6', '<') ) {
 	    }
 	}
 	endif;
+
+	add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), 'dsm_plugin_action_links', 10, 5 );
+
+	if ( ! function_exists( 'dsm_plugin_action_links' ) ):
+	function dsm_plugin_action_links( $links ) {
+		$dsm_go_pro = sprintf(
+      		__( '<a href="' . esc_url( 'https://divisupreme.com/features/' ) . '"" target="_blank" class="dsm-plugin-gopro">%1$s</a>', 'dsm-supreme-modules-for-divi' ),
+      		sprintf( '%s', esc_html__( 'Go Pro', 'dsm-supreme-modules-for-divi' ) )
+        );
+
+		$links[] = $dsm_go_pro;
+		return $links;
+	}
+	endif;
+
+	add_filter( 'plugin_action_links', 'dsm_add_action_plugin', 10, 5 );
+	
+	if ( ! function_exists( 'dsm_add_action_plugin' ) ):
+	function dsm_add_action_plugin( $actions, $plugin_file ) {
+		static $plugin;
+
+		if (!isset($plugin)) 
+			$plugin = plugin_basename(__FILE__);
+		if ($plugin == $plugin_file) {
+			$settings = array('settings' => '<a href="'. esc_url( get_admin_url(null, 'options-general.php?page=divi_supreme_settings') ) .'">' . __('Settings', 'dsm-supreme-modules-for-divi') . '</a>');
+
+			$actions = array_merge($settings, $actions);
+
+		}
+		return $actions;
+	}
+	endif;
+
+	add_filter( 'plugin_row_meta', 'dsm_plugin_row_meta', 10, 2 );
+ 
+ 	if ( ! function_exists( 'dsm_plugin_row_meta' ) ):
+	function dsm_plugin_row_meta( $links, $file ) {    
+	    if ( plugin_basename( __FILE__ ) == $file ) {
+	        $row_meta = array(
+	          'docs'    => '<a href="' . esc_url( 'https://docs.divisupreme.com/' ) . '" target="_blank" aria-label="' . esc_attr__( 'Divi Supreme Documentation', 'dsm-supreme-modules-for-divi' ) . '">' . esc_html__( 'Documentation', 'dsm-supreme-modules-for-divi' ) . '</a>',
+	          'support'    => '<a href="' . esc_url( 'https://divisupreme.com/contact/' ) . '" target="_blank" aria-label="' . esc_attr__( 'Get Support', 'dsm-supreme-modules-for-divi' ) . '">' . esc_html__( 'Get Support', 'dsm-supreme-modules-for-divi' ) . '</a>'
+	        );
+	 
+	        return array_merge( $links, $row_meta );
+	    }
+	    return (array) $links;
+	}
+	endif;
+
 }
