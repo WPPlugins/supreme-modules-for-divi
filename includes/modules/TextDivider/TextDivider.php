@@ -187,6 +187,7 @@ class DSM_Text_Divider extends ET_Builder_Module {
 		$divider_position = $this->props['divider_position'];
 		$divider_weight   = $this->props['divider_weight'];
 		$text_gap   = $this->props['text_gap'];
+		$background_layout = $this->props['background_layout'];
 		$header_level = $this->props['header_level'];
 
 		$video_background          = $this->video_background();
@@ -278,7 +279,7 @@ class DSM_Text_Divider extends ET_Builder_Module {
 			) );
 		}
 		
-		$class = "dsm-text-divider-wrapper dsm-text-divider-align-{$text_alignment}";
+		$class = "dsm-text-divider-wrapper dsm-text-divider-align-{$text_alignment} et_pb_bg_layout_{$background_layout}";
 
 		// Render module content
 		$output = sprintf(
