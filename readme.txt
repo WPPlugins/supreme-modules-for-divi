@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 5.0.3
 Requires PHP: 5.6
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,8 +87,12 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.4.3 - 19.02.2019 =
+* Fixed: Contact Form 7 Module placeholder not styling Textarea on both Frontend and the Visual Builder.
+* Removed: Console log when using Contact Form 7 Module.
+
 = 1.4.2 - 15.02.2019 =
-* Added: Fixed: Text Color(Light/Dark) frontend css classes not added on Supreme Text Divider Module.
+* Fixed: Text Color(Light/Dark) frontend css classes not added on Supreme Text Divider Module.
 
 = 1.4.1 - 04.02.2019 =
 * Added: Quick links(Settings, Documentation and Get Support) to plugin page.

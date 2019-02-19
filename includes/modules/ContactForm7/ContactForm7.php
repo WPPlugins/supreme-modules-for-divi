@@ -76,7 +76,7 @@ class DSM_ContactForm7 extends ET_Builder_Module {
 				'placeholder' => array(
 					'label'    => esc_html__( 'Placeholder', 'dsm-supreme-modules-for-divi' ),
 					'css'      => array(
-						'main' => '%%order_class%% .wpcf7-form-control.wpcf7-text::placeholder',
+						'main' => '%%order_class%% .wpcf7-form-control.wpcf7-text::placeholder, %%order_class%% .wpcf7-form-control.wpcf7-textarea::placeholder',
 					),
 					'font_size' => array(
 						'default'      => '14px',
