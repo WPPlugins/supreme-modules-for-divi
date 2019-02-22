@@ -362,8 +362,8 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
     if ( ! function_exists( 'dsm_header_footer_posttypes' ) ) :
     function dsm_header_footer_posttypes() {
         $labels = array(
-            'name'               => esc_html__( 'Divi Footer Templates', 'dsm-supreme-modules-for-divi' ),
-            'singular_name'      => esc_html__( 'Divi Footer Template', 'dsm-supreme-modules-for-divi' ),
+            'name'               => esc_html__( 'Divi Templates', 'dsm-supreme-modules-for-divi' ),
+            'singular_name'      => esc_html__( 'Divi Template', 'dsm-supreme-modules-for-divi' ),
             'add_new'            => esc_html__( 'Add New', 'dsm-supreme-modules-for-divi' ),
             'add_new_item'       => esc_html__( 'Add New Template', 'dsm-supreme-modules-for-divi' ),
             'edit_item'          => esc_html__( 'Edit Template', 'dsm-supreme-modules-for-divi' ),
@@ -422,6 +422,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                     <?php 
                         $option_values = array(
                             'footer' => __( 'Footer', 'dsm-supreme-modules-for-divi' ),
+                            '404' => __( '404', 'dsm-supreme-modules-for-divi' ),
                             //'header'   => __( 'Header (Not available)', 'dsm-supreme-modules-for-divi' ),
                         );
 
@@ -497,11 +498,15 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         <?php  
     }
 
-    function dsm_add_header_footer_meta_box() {
-        add_meta_box('dsm_header_footer_meta_box', 'Divi Header & Footer', 'dsm_header_footer_meta_box_options', 'dsm_header_footer', 'side', 'high', null);
-    }
 
-    add_action("add_meta_boxes", "dsm_add_header_footer_meta_box");
+    if ( ! function_exists( 'dsm_add_header_footer_meta_box' ) ) :
+    function dsm_add_header_footer_meta_box() {
+        add_meta_box('dsm_header_footer_meta_box', 'Divi Templates', 'dsm_header_footer_meta_box_options', 'dsm_header_footer', 'side', 'high', null);
+        remove_meta_box( 'et_settings_meta_box', 'dsm_header_footer', 'side', 'high' );
+    }
+    endif;
+
+    add_action("add_meta_boxes", "dsm_add_header_footer_meta_box", 11);
 
     function dsm_save_header_footer_meta_box($post_id, $post, $update) {
         if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
@@ -591,13 +596,49 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                 $footer_template_css_output = '';
             }
 
+
             if ( !et_core_is_fb_enabled() ) {
-                echo '<footer id="dsm-footer" class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
+                if ( is_404() ) {
+                    return;
+                } else {
+                    echo '<footer id="dsm-footer" class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
+                }
             }
         }
     }
 
     add_action('et_after_main_content', 'dsm_custom_footer');
+
+    add_action( 'template_redirect', 'dsm_redirect_404' );
+    if ( ! function_exists( 'dsm_redirect_404' ) ) :
+    function dsm_redirect_404() {
+        $dsm_four_zero_four_args = array(
+            'post_type' => 'dsm_header_footer',
+            'meta_key'     => 'dsm-header-footer-meta-box-options',
+            'meta_value'   => '404',
+            'meta_type'    => 'post',
+            'meta_query'     => array(
+                array(
+                    'key'     => 'dsm-header-footer-meta-box-options',
+                    'value'   => '404',
+                    'compare' => '==',
+                    'type'    => 'post',
+                ),
+            ),
+        );
+
+        $dsm_four_zero_four_template = new WP_Query(
+            $dsm_four_zero_four_args
+        );
+
+        if ( $dsm_four_zero_four_template->have_posts() ) {
+            if ( is_404() ) :
+                include( plugin_dir_path( __FILE__ ) . 'templates/page-template-404.php' );
+                exit;
+                endif;
+        }
+    }
+    endif;
 
     function dsm_custom_footer_settings() {
         $footer_args = array(
@@ -672,7 +713,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         
         if ( $current_screen->post_type === 'dsm_header_footer' ) { ?>
             <div class="notice notice-info">
-                <p><?php _e( 'Notice: For first time user, please re-save your <a href="'. get_admin_url() .'options-permalink.php"  target="_blank">Permalinks</a> again to flush the rewrite rules in order view them in Visual Builder. This will only work for the Divi Theme. Once ElegantThemes updated their Template Hook on Extra Theme, this feature will also be available. Currently only the footer template is available you. Please create one template and assign to the footer. If you do not see Divi Builder here, remember to <a href="'. get_admin_url() .'admin.php?page=et_divi_options#wrap-builder" target="_blank">Enable Divi Builder On Post Types</a> in the Divi Options.', 'dsm-supreme-modules-for-divi' ); ?></p>
+                <p><?php _e( 'Notice: For first time user, please re-save your <a href="'. get_admin_url() .'options-permalink.php"  target="_blank">Permalinks</a> again to flush the rewrite rules in order view them in Visual Builder. This will only work for the Divi Theme. Once ElegantThemes updated their Template Hook on Extra Theme, this feature will also be available. Currently only the footer and 404 template is available you. Please create one template and assign to the footer or 404. If you do not see Divi Builder here, remember to <a href="'. get_admin_url() .'admin.php?page=et_divi_options#wrap-builder" target="_blank">Enable Divi Builder On Post Types</a> in the Divi Options.', 'dsm-supreme-modules-for-divi' ); ?></p>
             </div>
         <?php }
     }
