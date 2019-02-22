@@ -222,7 +222,6 @@ if ( !function_exists('dsm_wpcf7_submit_form_tag_handler') ) {
 
         $atts = wpcf7_format_atts( $atts );
 
-       // $html = sprintf( '<input %1$s />', $atts );
         $html = '<button ' . $atts . '>' . esc_attr( $value ) .  '</button>';
 
         return $html;
@@ -596,20 +595,14 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                 $footer_template_css_output = '';
             }
 
-
             if ( !et_core_is_fb_enabled() ) {
-                if ( is_404() ) {
-                    return;
-                } else {
-                    echo '<footer id="dsm-footer" class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
-                }
+                echo '<footer id="dsm-footer" class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
             }
         }
     }
 
     add_action('et_after_main_content', 'dsm_custom_footer');
 
-    add_action( 'template_redirect', 'dsm_redirect_404' );
     if ( ! function_exists( 'dsm_redirect_404' ) ) :
     function dsm_redirect_404() {
         $dsm_four_zero_four_args = array(
@@ -639,6 +632,8 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         }
     }
     endif;
+
+    add_action( 'template_redirect', 'dsm_redirect_404' );
 
     function dsm_custom_footer_settings() {
         $footer_args = array(
