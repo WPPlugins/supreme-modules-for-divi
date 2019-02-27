@@ -3,7 +3,7 @@
 Plugin Name: Divi Supreme Modules
 Plugin URI:  https://suprememodules.com
 Description: Supreme Modules enhances the experience and features found on Divi and extend with custom creative modules to help you build amazing websites.
-Version:     1.4.5
+Version:     1.4.6
 Author:      Supreme Modules
 Author URI:  https://suprememodules.com/about-us/
 License:     GPL2
@@ -36,7 +36,7 @@ if ( version_compare(PHP_VERSION, '5.6', '<') ) {
 	add_action( 'admin_notices', 'dsm_admin_notice__php_version_error' );
 	return;
 } else {
-	define( 'DSM_VERSION', '1.4.5' );
+	define( 'DSM_VERSION', '1.4.6' );
 
 	if ( ! function_exists( 'dsm_initialize_extension' ) ):
 	/**
@@ -58,7 +58,6 @@ if ( version_compare(PHP_VERSION, '5.6', '<') ) {
 	    wp_register_script('dsm-twitter-embed', 'https://platform.twitter.com/widgets.js', array(), DSM_VERSION, true );
 	    if ( et_core_is_fb_enabled() ) {
 	    	wp_enqueue_style('dsm-et-admin', plugin_dir_url( __FILE__ ) . 'assets/css/dsm-et-admin.css' );
-	    	wp_register_script('dsm-header-footer', plugin_dir_url( __FILE__ ) . 'assets/js/dsm-header-footer.js', array(), DSM_VERSION, true );
 	    }
 	}
 

@@ -468,7 +468,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                 ?>
             </select>
             </p>
-            <p>
+            <!--p>
             <label for="dsm-embed-footer-in-vb" style="display: block; font-weight: bold; margin-bottom: 5px;">Embed Footer in Visual Builder</label>
             <span style="display:block; margin-bottom: 5px;">This will show the footer when using Visual Builder in other pages/post/custom post type.</span>
             <select name="dsm-embed-footer-in-vb">
@@ -492,8 +492,8 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                     }
                 ?>
             </select>
-            </p>
-            <p><?php _e( 'Tips: To have better experience with Visual Builder and the Footer Template, it is advisable that you either Disable the <b>Static CSS File Generation</b> or enable both <b>Static CSS File Generation and Output Styles Inline</b> during development in order to view the footer render properly in the Visual Builder.', 'dsm-supreme-modules-for-divi' ); ?></p>
+            </p-->
+            <p><?php _e( 'Note: Footer Template will only show up on the frontend.', 'dsm-supreme-modules-for-divi' ); ?></p>
         <?php  
     }
 
@@ -536,10 +536,10 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         if ( isset( $_POST['dsm-remove-default-footer-meta-box-options'] ) ) {
             update_post_meta( $post_id, 'dsm-remove-default-footer-meta-box-options', esc_attr( $_POST['dsm-remove-default-footer-meta-box-options'] ) );
         }
-
+        /*
         if ( isset( $_POST['dsm-embed-footer-in-vb'] ) ) {
             update_post_meta( $post_id, 'dsm-embed-footer-in-vb', sanitize_text_field( $_POST['dsm-embed-footer-in-vb'] ) );
-        }
+        }*/
 
     }
 
@@ -667,6 +667,7 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
 
     add_action( 'wp_print_scripts', 'dsm_custom_footer_settings', 30 );
 
+    /*
     function dsm_embed_footer_vb() {
         $show_footer_args = array(
             'post_type' => 'dsm_header_footer',
@@ -700,8 +701,8 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
             }
         }
     }
-
     add_action( 'et_after_main_content', 'dsm_embed_footer_vb' );
+    */
 
     function dsm_header_footer_admin_notice($post) {
         $current_screen = get_current_screen();

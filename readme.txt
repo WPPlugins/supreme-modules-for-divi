@@ -5,7 +5,7 @@ Donate link: https://suprememodules.com/
 Requires at least: 4.5
 Tested up to: 5.1
 Requires PHP: 5.6
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ Divi Builder >= version 2.1
 PHP version >= 5.6
 
 == Changelog ==
+= 1.4.6 - 27.02.2019 =
+* Removed: Embed Footer On Visual Builder option on Divi Templates. This will be added back when ElegantThemes introduce a new method to embed into Visual Builder in the near future.
+
 = 1.4.5 - 23.02.2019 =
 * Fixed: Footer not showing up on 404 page when using Divi Templates.
 
