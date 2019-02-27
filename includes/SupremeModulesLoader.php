@@ -471,8 +471,9 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
             <!--p>
             <label for="dsm-embed-footer-in-vb" style="display: block; font-weight: bold; margin-bottom: 5px;">Embed Footer in Visual Builder</label>
             <span style="display:block; margin-bottom: 5px;">This will show the footer when using Visual Builder in other pages/post/custom post type.</span>
-            <select name="dsm-embed-footer-in-vb">
+            <select name="dsm-embed-footer-in-vb"-->
                 <?php 
+                    /**
                     $option_values = array(
                         'no' => __( 'No', 'dsm-supreme-modules-for-divi' ),
                         'yes'   => __( 'Yes', 'dsm-supreme-modules-for-divi' ),
@@ -489,9 +490,9 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
                                 <option value="<?php echo $key; ?>"><?php echo $value; ?></option>
                             <?php
                         }
-                    }
+                    }**/
                 ?>
-            </select>
+            <!--/select>
             </p-->
             <p><?php _e( 'Note: Footer Template will only show up on the frontend.', 'dsm-supreme-modules-for-divi' ); ?></p>
         <?php  
@@ -540,7 +541,6 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
         if ( isset( $_POST['dsm-embed-footer-in-vb'] ) ) {
             update_post_meta( $post_id, 'dsm-embed-footer-in-vb', sanitize_text_field( $_POST['dsm-embed-footer-in-vb'] ) );
         }*/
-
     }
 
     add_action('save_post', 'dsm_save_header_footer_meta_box', 10, 3);
@@ -596,7 +596,12 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
             }
 
             if ( !et_core_is_fb_enabled() ) {
-                echo '<footer id="dsm-footer" class="dsm-footer ' . $footer_template_css_output . '" itemscope="itemscope" itemtype="https://schema.org/WPFooter">' . $footer_template_shortcode . '</footer>';
+                $footer_output = sprintf(
+                    '<footer id="dsm-footer" class="dsm-footer" itemscope="itemscope" itemtype="https://schema.org/WPFooter">%1$s</footer>
+                    ',
+                    $footer_template_shortcode
+                );
+                echo $footer_output;
             }
         }
     }
