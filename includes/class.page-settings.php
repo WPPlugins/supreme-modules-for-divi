@@ -79,6 +79,14 @@ class DSM_Settings {
                     'type'  => 'checkbox',
                     'default' => 'off'
                 ),
+                array(
+                    'name'  => 'dsm_use_shortcode',
+                    'class' => 'dsm-settings-checkbox',
+                    'label' => __( 'Enable Divi Shortcodes', 'dsm-supreme-modules-for-divi' ),
+                    'desc'  => __( '<span class="slider round"></span>', 'dsm-supreme-modules-for-divi' ),
+                    'type'  => 'checkbox',
+                    'default' => 'off'
+                ),
             ),
             /*
             'dsm_advanced' => array(

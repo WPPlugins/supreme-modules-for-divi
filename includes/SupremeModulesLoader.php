@@ -720,4 +720,37 @@ if ( dsm_setting_get_option( 'dsm_use_header_footer', 'dsm_general' ) == 'on' ) 
     }
     add_action('admin_notices', 'dsm_header_footer_admin_notice');
 }
+
+if ( dsm_setting_get_option( 'dsm_use_shortcode', 'dsm_general' ) == 'on' ) {
+    if ( ! function_exists( 'dsm_divi_shortcode' ) ) :
+        function dsm_divi_shortcode($divi_shortcode = []) {
+        if ( empty( $divi_shortcode['id'] ) ) {
+            return '';
+        }
+        return do_shortcode('[et_pb_section global_module="'.$divi_shortcode['id'].'"][/et_pb_section]');
+    }
+    endif;
+    add_shortcode(DSM_SHORTCODE, 'dsm_divi_shortcode');
+
+    if ( ! function_exists( 'dsm_divi_shortcode_post_columns_header' ) ) :
+        function dsm_divi_shortcode_post_columns_header($columns) {
+            $columns['shortcode'] = __( 'Shortcode', 'dsm-supreme-modules-for-divi' );
+            return $columns;
+        }
+    endif;
+    add_filter('manage_edit-et_pb_layout_columns', 'dsm_divi_shortcode_post_columns_header');
+
+    if ( ! function_exists( 'dsm_divi_shortcode_post_columns_content' ) ) :
+    function dsm_divi_shortcode_post_columns_content($column_name) {
+        global $post;
+        switch ($column_name) {
+            case 'shortcode':
+                $shortcode = esc_attr( sprintf( '[%s id="%d"]', DSM_SHORTCODE, $post->ID ) );
+                printf( '<input class="dsm-shortcode-input" type="text" readonly onfocus="this.select()" value="%s" style="width:100%%" />', $shortcode );
+                break;
+        }
+    }
+    endif;
+    add_action('manage_et_pb_layout_posts_custom_column',  'dsm_divi_shortcode_post_columns_content');
+}
 //End
