@@ -1,5 +1,4 @@
 <?php
-
 class DSM_SupremeModulesForDivi extends DiviExtension {
 
 	/**
@@ -9,7 +8,7 @@ class DSM_SupremeModulesForDivi extends DiviExtension {
 	 *
 	 * @var string
 	 */
-	public $gettext_domain = 'dsm-supreme-modules-for-divi';
+	public $gettext_domain = 'supreme-modules-for-divi';
 
 	/**
 	 * The extension's WP Plugin name.
@@ -27,7 +26,7 @@ class DSM_SupremeModulesForDivi extends DiviExtension {
 	 *
 	 * @var string
 	 */
-	public $version = '1.0.0';
+	public $version = DSM_VERSION;
 
 	/**
 	 * DSM_SupremeModulesForDivi constructor.
@@ -43,4 +42,4 @@ class DSM_SupremeModulesForDivi extends DiviExtension {
 	}
 }
 
-new DSM_SupremeModulesForDivi;
+new DSM_SupremeModulesForDivi();
